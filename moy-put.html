@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мой путь — задачи, цели, желания</title>
+<style>
+:root{--bg:#e9e9ec;--card:#fff;--field:#f3f3f5;--text:#111113;--muted:#8b8b93;--line:#ececef;--ink:#111113;--on-ink:#fff;
+  --tint:#bfe3dc;--tint2:#e4d6fb;--warn:#c27a1a;--danger:#d14848;--r:30px;--rs:18px;
+  --shadow:0 1px 2px rgba(0,0,0,.03),0 18px 40px -20px rgba(0,0,0,.18);
+  --gloss:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.18) 0,rgba(255,255,255,0) 42%),radial-gradient(80% 120% at 0% 110%,rgba(255,255,255,.08) 0,rgba(255,255,255,0) 50%),linear-gradient(155deg,#2b2b30 0%,#111113 50%,#050506 100%);
+  font-family:"Inter","SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color-scheme:light}
+[data-theme=dark]{--bg:#0a0a0b;--card:#161619;--field:#1f1f23;--text:#f2f2f3;--muted:#8d8d96;--line:#25252a;--ink:#f2f2f3;--on-ink:#111113;
+  --shadow:0 0 0 1px rgba(255,255,255,.05);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit}
+
+/* ----- глянцевые чёрные блоки ----- */
+.gloss{background:var(--gloss)!important;color:#fff!important;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.gloss::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-radial-gradient(circle at 108% -40%,transparent 0 46px,rgba(255,255,255,.045) 47px 48px)}
+.gloss>*{position:relative;z-index:1}
+.gloss .muted,.gloss small,.gloss .sub{color:rgba(255,255,255,.55)!important}
+
+/* ----- каркас ----- */
+.app{display:grid;grid-template-columns:262px 1fr;min-height:100vh}
+.side{position:sticky;top:16px;height:calc(100vh - 32px);margin:16px 0 16px 16px;padding:22px 14px 14px;border-radius:var(--r);
+  background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:20px}
+.brand{font-weight:700;font-size:19px;letter-spacing:-.02em;padding:0 10px;display:flex;gap:10px;align-items:center}
+.brand i{width:30px;height:30px;border-radius:50%;background:var(--gloss);display:grid;place-items:center;position:relative}
+.brand i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--tint)}
+nav{display:flex;flex-direction:column;gap:3px}
+nav a{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:99px;color:var(--text);text-decoration:none;font-weight:500;transition:background .15s}
+nav a:hover{background:var(--field)}
+nav a.on{background:var(--ink);color:var(--on-ink)}
+nav a .n{margin-left:auto;font-size:12px;min-width:22px;text-align:center;padding:1px 7px;border-radius:99px;background:var(--field);color:var(--muted)}
+nav a.on .n{background:rgba(127,127,127,.3);color:inherit}
+.xpcard{margin-top:auto;border-radius:22px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.xpcard .top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.02em}
+.xpcard .top .dot{width:8px;height:8px;border-radius:50%;background:var(--tint)}
+.xpcard .val{font-size:26px;font-weight:700;letter-spacing:-.03em;margin-left:auto}
+.xpcard .dots{letter-spacing:.25em;font-size:13px;color:rgba(255,255,255,.7);display:flex;justify-content:space-between}
+main{padding:34px clamp(16px,4vw,52px) 90px;max-width:1080px;width:100%}
+
+/* ----- типографика ----- */
+h1{font-size:32px;line-height:1.1;letter-spacing:-.03em;margin:0 0 6px;font-weight:700}
+h2{font-size:17px;letter-spacing:-.01em;margin:0 0 12px;font-weight:600}
+.sub{color:var(--muted);margin:0 0 24px}
+.muted{color:var(--muted)}
+small{color:var(--muted);font-size:12px}
+.big{font-size:52px;font-weight:700;letter-spacing:-.045em;line-height:1}
+.big span{font-size:22px;letter-spacing:-.01em;color:var(--muted);font-weight:600}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.row>h2{margin:0}
+.card>.row:first-child{margin-bottom:14px}
+
+/* ----- карточки ----- */
+.card{background:var(--card);border-radius:var(--r);padding:22px;margin-bottom:16px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.1}
+.stat span{color:var(--muted);font-size:13px}
+.gloss.stat span{color:rgba(255,255,255,.6)}
+
+/* ----- hero «Сегодня» ----- */
+.hero{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.hero h1{margin:2px 0 0}
+.avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:var(--card);font-size:13px;font-weight:600;box-shadow:var(--shadow);text-decoration:none;color:var(--text)}
+.pill.tint{background:var(--tint);color:#111}
+.pill.big-btn{padding:6px 18px 6px 6px;font-size:15px;border:1.5px solid var(--ink);background:transparent;box-shadow:none;cursor:pointer}
+.pill.big-btn .c{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--ink)}
+.pill.big-btn.dark{background:var(--ink);color:var(--on-ink)}
+.pill.big-btn.dark .c{border-color:var(--on-ink)}
+
+/* ----- кнопки и поля ----- */
+.btn{border:0;background:var(--field);padding:10px 18px;border-radius:99px;cursor:pointer;white-space:nowrap;font-weight:600;font-size:14px;transition:transform .1s,background .15s}
+.btn:hover{background:color-mix(in srgb,var(--field) 80%,var(--text) 8%)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--ink);color:var(--on-ink)}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--danger)}
+.btn.sm{padding:6px 12px;font-size:12px}
+.gloss .btn{background:rgba(255,255,255,.12);color:#fff}
+.icon{border:0;background:none;cursor:pointer;color:var(--muted);font-size:17px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+.icon:hover{background:var(--field);color:var(--text)}
+.star.on{color:var(--text);background:var(--tint)}
+.gloss .icon{color:rgba(255,255,255,.6)}.gloss .icon:hover{background:rgba(255,255,255,.12);color:#fff}
+.gloss .star.on{background:var(--tint);color:#111}
+input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),select,textarea{width:100%;padding:12px 16px;border:1.5px solid transparent;border-radius:16px;background:var(--field);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)!important}
+input[type=file]{font-size:13px;color:var(--muted)}
+input[type=checkbox]{accent-color:var(--ink);width:16px;height:16px}
+textarea{resize:vertical}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:12px;font-weight:500}
+label>input,label>select,label>textarea{margin-top:6px;color:var(--text);font-size:15px}
+label.inline{display:flex;gap:10px;align-items:center;color:var(--text);font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quick{display:flex;gap:8px;align-items:center}
+.quick input{flex:1;border-radius:99px!important}
+.quick select{width:auto!important;border-radius:99px!important}
+.quick .add{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--on-ink);font-size:22px;cursor:pointer;flex:none;display:grid;place-items:center}
+
+/* ----- задачи ----- */
+.task{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;margin-bottom:8px;background:var(--field);border-radius:var(--rs)}
+.task:last-child{margin-bottom:0}
+.check{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid color-mix(in srgb,var(--text) 25%,transparent);background:transparent;cursor:pointer;color:var(--on-ink);font-size:13px;display:grid;place-items:center;padding:0;transition:.15s}
+.check:hover{border-color:var(--text)}
+.task.done .check{background:var(--ink);border-color:var(--ink)}
+.task.done .ttitle{text-decoration:line-through;color:var(--muted)}
+.tbody{flex:1;cursor:pointer;min-width:0}
+.ttitle{overflow-wrap:break-word;font-weight:500}
+.tact{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.chip{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--card);color:var(--muted)}
+.chip.xp{background:var(--tint);color:#111}
+.chip.warn{color:var(--warn)}
+.chip.danger{color:var(--danger)}
+.chip.goal{background:var(--tint2);color:#111}
+.gloss .task{background:rgba(255,255,255,.08);backdrop-filter:blur(4px)}
+.gloss .check{border-color:rgba(255,255,255,.45);color:#111}
+.gloss .check:hover{border-color:#fff}
+.gloss .chip{background:rgba(255,255,255,.12);color:rgba(255,255,255,.75)}
+.gloss .chip.xp{background:var(--tint);color:#111}
+.gloss .chip.goal{background:var(--tint2);color:#111}
+.grp{font-size:12px;font-weight:600;color:var(--muted);margin:18px 0 8px;padding-left:4px}
+.grp:first-child{margin-top:0}
+.empty{color:var(--muted);padding:18px;text-align:center;background:var(--field);border-radius:var(--rs);font-size:14px}
+.gloss .empty{background:rgba(255,255,255,.07);color:rgba(255,255,255,.6)}
+
+/* ----- прогресс и графики ----- */
+.prog{height:8px;border-radius:99px;background:var(--field);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ink);border-radius:99px;transition:width .4s}
+.gloss .prog{background:rgba(255,255,255,.15)}.gloss .prog i{background:#fff}
+.split{display:flex;gap:6px;height:34px;font-size:12px;font-weight:700}
+.split span{display:flex;align-items:center;padding:0 14px;border-radius:99px;min-width:56px}
+.split .a{background:var(--tint2);color:#111}
+.split .b{background:var(--field);color:var(--muted);justify-content:flex-end}
+.split .mid{flex:none;min-width:0;padding:0 4px;color:var(--muted);letter-spacing:-2px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px}
+.bars.thin{gap:4px}
+.bars .b{flex:1;height:100%;display:flex;align-items:flex-end}
+.bars .b i{display:block;width:100%;height:var(--h);min-height:10px;background:var(--ink);border-radius:12px}
+.bars.thin .b i{border-radius:6px;min-height:6px}
+.bars .b.zero i{background:var(--field);height:10px}
+.bars.thin .b.zero i{height:6px}
+.blabels{display:flex;gap:8px;font-size:11px;color:var(--muted);margin-top:8px}
+.bars.thin+.blabels{gap:4px}
+.blabels span{flex:1;text-align:center}
+.tabs{display:flex;gap:4px;background:var(--card);padding:5px;border-radius:99px;width:max-content;max-width:100%;overflow:auto;box-shadow:var(--shadow)}
+.tabs button{border:0;background:none;padding:8px 16px;border-radius:99px;cursor:pointer;white-space:nowrap;font-weight:600;font-size:14px;color:var(--muted)}
+.tabs button.on{background:var(--ink);color:var(--on-ink)}
+
+/* ----- желания ----- */
+.wish{padding:8px;overflow:hidden;display:flex;flex-direction:column}
+.wish .img{aspect-ratio:4/3;border-radius:22px;display:grid;place-items:center;overflow:hidden}
+.wish .img svg{width:54px;height:54px;stroke-width:1.2}
+.wish .img img{width:100%;height:100%;object-fit:cover}
+.wish .wb{padding:12px 10px 8px;display:flex;flex-direction:column;gap:9px;flex:1}
+.wish .wb b{font-size:17px;letter-spacing:-.01em}
+.badge{font-size:12px;padding:4px 11px;border-radius:99px;font-weight:700;width:max-content}
+.badge.want{background:var(--field);color:var(--muted)}
+.badge.open{background:var(--tint);color:#111}
+.badge.got{background:var(--ink);color:var(--on-ink)}
+.wish.open{box-shadow:0 0 0 2.5px var(--tint),var(--shadow)}
+.wish .btn.primary{padding:13px}
+
+/* ----- прочее ----- */
+.moods{display:flex;gap:2px}
+.moods button{border:0;background:none;font-size:20px;border-radius:50%;width:38px;height:38px;cursor:pointer;filter:grayscale(1);opacity:.45;transition:.15s}
+.moods button.on{background:var(--tint);filter:none;opacity:1;transform:scale(1.08)}
+.hrow{background:var(--field);border-radius:14px;padding:6px 6px 6px 14px;margin-bottom:6px}
+.moods button:hover{opacity:1}
+.entry{background:var(--field);border-radius:var(--rs);padding:14px 16px;margin-bottom:8px}
+.entry:last-child{margin-bottom:0}
+.entry p{margin:6px 0 0;white-space:pre-wrap}
+.banner{padding:14px 18px;border-radius:20px;background:var(--tint);color:#111;margin-bottom:16px;font-size:14px}
+.banner.lav{background:var(--tint2)}
+.banner .btn{background:rgba(0,0,0,.08);color:#111}
+.catbar{display:grid;grid-template-columns:120px 1fr 40px;gap:12px;align-items:center;margin-bottom:10px;font-size:14px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.swatches button{width:32px;height:32px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.swatches button.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+dialog{border:0;border-radius:var(--r);padding:0;background:var(--card);color:var(--text);width:min(580px,94vw);max-height:92vh;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(15,15,18,.4);backdrop-filter:blur(3px)}
+.mform{padding:26px;overflow:auto;max-height:92vh}
+.mform h3{margin:0 0 18px;font-size:22px;letter-spacing:-.02em}
+.mbtns{display:flex;gap:8px;margin-top:14px;align-items:center}
+.checklist{max-height:220px;overflow:auto;background:var(--field);border-radius:16px;padding:10px 12px}
+.checklist label{margin:0;padding:5px 2px}
+#toasts{position:fixed;bottom:22px;right:22px;display:flex;flex-direction:column;gap:8px;z-index:100}
+.toast{background:var(--ink);color:var(--on-ink);padding:12px 20px;border-radius:99px;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:pop .25s ease;max-width:360px;font-weight:600;font-size:14px}
+.toast.xp{background:var(--tint);color:#111}
+.toast.err{background:var(--danger);color:#fff}
+@keyframes pop{from{transform:translateY(10px);opacity:0}}
+details summary{cursor:pointer;color:var(--muted);font-weight:600}
+
+
+/* ----- шаги задачи ----- */
+.tw{margin-bottom:8px}.tw:last-child{margin-bottom:0}.tw>.task{margin:0}
+.tw.open>.task{border-radius:var(--rs) var(--rs) 0 0}
+.tw.open .exp svg{transform:rotate(180deg)}
+.exp svg{transition:transform .2s}
+.subs{background:var(--field);border-radius:0 0 var(--rs) var(--rs);padding:2px 14px 14px 52px;border-top:1px dashed color-mix(in srgb,var(--text) 14%,transparent)}
+.sub{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px}
+.sub .st{flex:1;overflow-wrap:anywhere}
+.sub.done .st{text-decoration:line-through;color:var(--muted)}
+.check.sm{width:20px;height:20px;font-size:11px;border-width:1.8px}
+.sub-add{margin:6px 0 4px}
+.sub-add input{padding:8px 14px!important;font-size:13px;background:var(--card)!important}
+.sub-add input[type=date]{width:150px!important;flex:none}
+.add.sm{width:34px;height:34px;font-size:18px}
+.chip.steps{background:var(--ink);color:var(--on-ink)}
+.mini{width:60px;height:6px;border-radius:9px;background:var(--card);overflow:hidden;align-self:center}
+.mini i{display:block;height:100%;background:var(--ink);border-radius:9px}
+.gloss .subs{background:rgba(255,255,255,.06);border-top-color:rgba(255,255,255,.12)}
+.gloss .sub-add input{background:rgba(255,255,255,.1)!important;color:#fff}
+.gloss .chip.steps{background:#fff;color:#111}
+.gloss .mini{background:rgba(255,255,255,.18)}.gloss .mini i{background:#fff}
+.gloss .sub .check{border-color:rgba(255,255,255,.45)}
+#steps .steprow{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.steprow .num{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.steprow.done .num{background:var(--tint);color:#111}
+.steprow.done input:first-of-type{text-decoration:line-through;color:var(--muted)}
+.steprow input{padding:8px 12px!important}
+.steprow input[type=date]{width:150px!important;flex:none}
+.steprow .icon:disabled{opacity:.25;cursor:default}
+
+/* ----- календарь ----- */
+.calhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.calhead h1{margin:0;font-size:34px}
+.calhead .muted{font-weight:500}
+.icon.nav{background:var(--card);box-shadow:var(--shadow);width:40px;height:40px;color:var(--text)}
+.calwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+main:has(.calwrap){max-width:1400px}
+.cal{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:10px}
+.dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;font-size:12px;color:var(--muted);font-weight:600;padding:6px 0 8px}
+.dow span{padding-left:10px}.dow b{color:var(--text);font-size:15px;margin-left:4px}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cday{min-height:122px;background:var(--field);border-radius:16px;padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0;transition:box-shadow .12s,background .12s}
+.cday:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--text) 18%,transparent)}
+.cday.other{background:transparent;opacity:.5}
+.cday.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.cday.dropover{background:var(--tint);box-shadow:inset 0 0 0 2px var(--ink)}
+.cnum{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;padding:1px 3px 3px;min-height:24px}
+.cnum span{padding:1px 8px;border-radius:99px}
+.cday.wkend .cnum span{color:var(--muted)}
+.cday.today .cnum span{background:var(--ink);color:var(--on-ink)}
+.cm{font-style:normal;font-size:13px;filter:grayscale(1);opacity:.7}
+.evs{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ev{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:8px;background:var(--card);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;line-height:1.35}
+.ev.tk.focus{background:var(--ink);color:var(--on-ink)}
+.ev.sub{background:var(--tint2);color:#111}
+.ev.rep{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 22%,transparent);color:var(--muted)}
+.ev.due{background:transparent;color:var(--danger);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--danger) 40%,transparent)}
+.ev.done{background:var(--tint);color:#111;opacity:.8;cursor:default}
+.ev.hol{background:transparent;color:var(--muted);font-weight:500;padding:0 5px;cursor:default;font-size:11px}
+.ev[draggable=true]{cursor:grab}
+.ev .evn{opacity:.6;font-size:10.5px}
+.ev.big{font-size:13px;padding:9px 12px;border-radius:14px;margin-bottom:8px;white-space:normal}
+.dragging{opacity:.35}
+.more{font-size:11px;color:var(--muted);padding:0 6px;font-weight:600}
+.cal.week .cday{min-height:460px}
+.cal.week .ev{white-space:normal}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted);padding:12px 6px 4px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i.ev{display:inline-block;width:18px;height:10px;padding:0;border-radius:4px}
+.legend i.ev.tk{box-shadow:inset 0 0 0 1px var(--line);background:var(--card)}
+.daypanel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:20px}
+.daypanel .task{padding:10px}
+.inboxpills{display:flex;flex-direction:column;gap:5px}
+.inboxpills .ev{background:var(--field);font-size:13px;padding:7px 12px;border-radius:12px}
+@media (max-width:1150px){.calwrap{grid-template-columns:1fr}.daypanel{position:static;max-height:none}}
+@media (max-width:820px){
+  .calhead h1{font-size:26px;width:100%}
+  .cgrid,.dow{gap:3px}.dow span{padding-left:4px;font-size:11px}
+  .cday{min-height:64px;padding:4px;border-radius:12px}
+  .cnum{font-size:12px;padding:0}.cnum span{padding:0 6px}.cm{display:none}
+  .ev{font-size:0;padding:0;height:6px;border-radius:3px;box-shadow:none!important}
+  .ev.rep,.ev.due{background:color-mix(in srgb,var(--text) 20%,transparent)}
+  .ev.hol,.more,.ev .evn{display:none}
+  .cday.today .cnum span{padding:0 5px}
+  .calhead{gap:6px}.calhead .btn{padding:8px 12px}.icon.nav{width:36px;height:36px}
+  .cal.week .cday{min-height:200px}
+  .cal.week .ev{font-size:10px;height:auto;padding:2px 4px}
+  .subs{padding-left:14px}.sub-add input[type=date],.steprow input[type=date]{width:118px!important}
+}
+
+
+/* ----- выравнивание и прогресс-бары ----- */
+.quick .add{transition:transform .12s,opacity .15s}
+.quick .add:hover{opacity:.85}
+.quick .add:active{transform:scale(.9)}
+.nudge{animation:nudge .35s}
+@keyframes nudge{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.icon svg.i{width:18px;height:18px}
+.icon:disabled{opacity:.3;cursor:default;background:none}
+.check svg.i{width:14px;height:14px;stroke-width:2.6}
+.check.sm svg.i{width:11px;height:11px}
+.star svg.i{width:18px;height:18px}
+.star.on svg.i{fill:currentColor}
+.quick{align-items:center}
+.quick>input,.quick>select{height:44px;padding-top:0!important;padding-bottom:0!important}
+.quick .add{width:44px;height:44px;padding:0;line-height:0}
+.quick .add svg.i{width:20px;height:20px;stroke-width:2.2}
+.add.sm{width:36px!important;height:36px!important}
+.sub-add>input{height:36px!important}
+.add.sm svg.i{width:16px;height:16px}
+.task{min-height:56px}
+.tact{align-self:center;flex-wrap:nowrap}
+.tbody{align-self:center}
+.chips{align-items:center}
+.chip{line-height:18px;display:inline-flex;align-items:center}
+.steprow .num svg.i{width:13px;height:13px;stroke-width:2.6}
+.steprow .icon{width:32px;height:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pill{line-height:1}
+.pill.big-btn .c svg.i{width:18px;height:18px}
+.row>h2,.card>.row h2{line-height:1.2}
+.mbtns .btn{height:42px}
+.tprog{margin-top:8px;max-width:420px}
+.seg{display:flex;align-items:center;gap:3px;height:20px}
+.seg i{flex:1;height:10px;border-radius:99px;background:color-mix(in srgb,var(--text) 10%,var(--card));transition:background .3s}
+.seg i.on{background:var(--ink)}
+.seg.steps i.on{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--ink) 75%,var(--tint2)))}
+.seg b{margin-left:8px;font-size:12px;white-space:nowrap;min-width:44px;text-align:right}
+.pbar{position:relative;height:28px;border-radius:99px;background:var(--card);overflow:hidden;font-size:12px}
+.pbar>i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:99px;transition:width .5s cubic-bezier(.3,.7,.3,1);min-width:28px}
+.pbar>i[style="width:0%"]{min-width:0}
+.pbar>span{position:relative;display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 12px;color:#fff;mix-blend-mode:difference;font-weight:700}
+.pbar.big{height:42px;font-size:14px;background:var(--field)}
+.pbar.big>span{padding:0 18px}
+.pbar.full>i{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--ink) 70%,var(--tint)))}
+.wish .pbar{background:var(--field)}
+.gloss .seg i{background:rgba(255,255,255,.15)}.gloss .seg i.on{background:#fff}
+.gloss .pbar{background:rgba(255,255,255,.12)}.gloss .pbar>i{background:#fff}
+.counter{display:inline-flex;align-items:center;gap:4px}
+.plus1{height:34px;min-width:46px;padding:0 12px;border:0;border-radius:99px;background:var(--ink);color:var(--on-ink);font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.plus1:active{transform:scale(.94)}
+.gloss .plus1{background:#fff;color:#111}
+.dayprog{padding:18px 22px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.catpill{display:inline-flex;align-items:center;gap:10px;padding:5px 5px 5px 14px;border-radius:99px;background:var(--field);font-size:14px;font-weight:600;line-height:1}
+.catx{width:24px;height:24px;border-radius:50%;border:0;background:var(--card);color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0;flex:none}
+.catx svg.i{width:12px;height:12px;stroke-width:2.4}
+.catx:hover{background:var(--danger);color:#fff}
+.cnum span{min-width:26px;height:26px;display:inline-grid;place-items:center;padding:0 4px!important;border-radius:99px}
+.cday.today .cnum span{width:26px;padding:0!important}
+.legend i.ev{flex:none}
+.chip{white-space:nowrap}
+.calwrap{grid-template-columns:minmax(0,1fr) 340px}
+.daypanel .counter .icon,.daypanel .star{display:none}
+.daypanel .tact{gap:4px}
+.daypanel .tw{margin-bottom:8px}
+.pbar>span b:first-child{opacity:.9}
+@media (max-width:820px){
+  .cnum span{min-width:22px;height:22px}.cday.today .cnum span{width:22px}
+  .tact .counter .icon{display:none}
+  .tprog{max-width:none}
+}
+
+
+/* ----- мини-календарь промежутка ----- */
+.icon.star.sm{width:28px;height:28px}.icon.star.sm svg.i{width:15px;height:15px}
+.rpick{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:16px;background:var(--field);border-radius:20px;padding:14px;margin:6px 0 14px}
+.rp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.rp-head b{font-size:15px}
+.rp-head .icon{width:30px;height:30px;background:var(--card)}
+.rp-dow,.rp-grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.rp-dow{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.rp-grid{row-gap:3px}
+.rp-grid button{position:relative;height:34px;border:0;background:none;font-size:13px;font-weight:600;cursor:pointer;color:var(--text);border-radius:0}
+.rp-grid button:hover{background:color-mix(in srgb,var(--text) 8%,transparent);border-radius:10px}
+.rp-grid button.other{color:color-mix(in srgb,var(--muted) 60%,transparent)}
+.rp-grid button.past:not(.s):not(.e):not(.in){color:color-mix(in srgb,var(--muted) 80%,transparent)}
+.rp-grid button.today{box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:10px}
+.rp-grid button.in{background:var(--tint);color:#111;border-radius:0}
+.rp-grid button.s,.rp-grid button.e,.rp-grid button.one{background:var(--ink);color:var(--on-ink)}
+.rp-grid button.s{border-radius:10px 0 0 10px}
+.rp-grid button.e{border-radius:0 10px 10px 0}
+.rp-grid button.one{border-radius:10px}
+.rp-grid button.s:not(.one)::after,.rp-grid button.e::before{content:"";position:absolute;top:0;bottom:0;width:50%;background:var(--tint);z-index:-1}
+.rp-grid button.s:not(.one)::after{right:0}.rp-grid button.e::before{left:0}
+.rp-grid{isolation:isolate}
+.duedot{position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--danger)}
+.rp-side{display:flex;flex-direction:column;gap:10px}
+.rp-sum{font-weight:700;font-size:14px;color:var(--text);line-height:1.3}
+.rp-quick{display:flex;flex-wrap:wrap;gap:6px}
+.rp-quick .btn{background:var(--card)}
+.rp-quick .btn.ghost{background:transparent}
+.ev.tk.span{box-shadow:inset 3px 0 0 var(--ink)}
+.ev.tk.span-m,.ev.tk.span-e{opacity:.6}
+.ev.tk.span-m::before,.ev.tk.span-e::before{content:"↔ "}
+@media (max-width:820px){.rpick{grid-template-columns:1fr}}
+
+/* ----- мобильная версия: чёрный нижний бар ----- */
+@media (max-width:820px){
+  .app{display:block}
+  .side{position:fixed;top:auto;left:12px;right:12px;bottom:12px;height:auto;margin:0;padding:7px;z-index:20;border-radius:99px;
+    background:#0d0d0f;box-shadow:0 14px 40px rgba(0,0,0,.35);flex-direction:row}
+  .brand,.xpcard{display:none}
+  nav{flex-direction:row;overflow-x:auto;gap:2px;scrollbar-width:none;width:100%}
+  nav a{flex:none;flex-direction:column;gap:2px;padding:8px 13px;color:rgba(255,255,255,.6);font-size:10px;border-radius:99px}
+  nav a:hover{background:rgba(255,255,255,.08)}
+  nav a.on{background:#fff;color:#111}
+  nav a .n{display:none}
+  main{padding:22px 16px 120px}
+  .row2{grid-template-columns:1fr}
+  .catbar{grid-template-columns:90px 1fr 34px}
+  .big{font-size:42px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  #toasts{bottom:96px;right:12px;left:12px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><i></i><span>Мой путь</span></div>
+    <nav id="nav"></nav>
+    <div class="side-xp" id="sideXp"></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<dialog id="modal"></dialog>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<div id="toasts"></div>
+
+<script>
+'use strict';
+/* ---------- утилиты ---------- */
+const KEY = 'moy-put-v1';
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const pad = n => String(n).padStart(2, '0');
+const ds = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = () => ds(new Date());
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return ds(d); };
+const addMonths = (s, n) => { const d = parse(s), day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n);
+  d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return ds(d); };
+const weekStart = s => { const d = parse(s); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return ds(d); };
+const diffDays = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (s, o = { day: 'numeric', month: 'long' }) => new Intl.DateTimeFormat('ru-RU', o).format(parse(s));
+const num = n => Number(n || 0).toLocaleString('ru-RU');
+const plural = (n, a, b, c) => { n = Math.abs(n) % 100; const n1 = n % 10; return n > 10 && n < 20 ? c : n1 > 1 && n1 < 5 ? b : n1 === 1 ? a : c; };
+function relDate(s) { const n = diffDays(today(), s);
+  if (n === 0) return 'сегодня'; if (n === 1) return 'завтра'; if (n === -1) return 'вчера';
+  return fmt(s, { day: 'numeric', month: 'short' }); }
+
+const DIFF = { easy: 'Простая', medium: 'Средняя', hard: 'Большая' };
+const REPEAT = { none: 'Не повторять', daily: 'Каждый день', weekdays: 'По будням', weekly: 'Каждую неделю', monthly: 'Каждый месяц' };
+const MOODS = ['😞', '😕', '😐', '🙂', '😄'];
+const ACCENTS = ['#bfe3dc', '#e4d6fb', '#fbdcc0', '#cfe2fb', '#e5efb3', '#f6cfd8', '#dcdce0'];
+const ICONS = {
+  today: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  tasks: '<rect x="3" y="3" width="18" height="18" rx="6"/><path d="M8 12l3 3 5-6"/>',
+  inbox: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+  week: '<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5M12 7.5V12l3 2"/>',
+  calendar: '<rect x="3" y="4" width="18" height="17" rx="5"/><path d="M3 10h18M8 2v4M16 2v4"/><circle cx="8" cy="14.5" r=".6"/><circle cx="12" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/><circle cx="8" cy="17.8" r=".6"/><circle cx="12" cy="17.8" r=".6"/>',
+  chev: '<path d="M6 9l6 6 6-6"/>', left: '<path d="M15 6l-6 6 6 6"/>', right: '<path d="M9 6l6 6-6 6"/>',
+  goals: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+  wishes: '<rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6M12 8v13M12 8S10.5 3 8 3.5 7 8 12 8zM12 8s1.5-5 4-4.5S17 8 12 8z"/>',
+  journal: '<path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"/><path d="M5 19a2 2 0 0 1 2-2h12M9 7h6M9 11h4"/>',
+  stats: '<path d="M3 21h18"/><rect x="5" y="11" width="3.2" height="7" rx="1.6"/><rect x="10.4" y="5" width="3.2" height="13" rx="1.6"/><rect x="15.8" y="14" width="3.2" height="4" rx="1.6"/>',
+  profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  star: '<path d="M12 3.6l2.55 5.2 5.75.83-4.16 4.05.98 5.72L12 16.7l-5.12 2.7.98-5.72L3.7 9.63l5.75-.83z"/>', edit: '<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/>',
+  up: '<path d="M12 19V5M6 11l6-6 6 6"/>', minus: '<path d="M5 12h14"/>', split: '<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 5.5v13M4 12h3M4 18.5h3M4 5.5h3"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+};
+const icon = k => `<svg class="i" viewBox="0 0 24 24">${ICONS[k]}</svg>`;
+const WISH_STATE = { want: 'Хочу', open: 'Открыто', got: 'Получено' };
+
+/* ---------- данные ---------- */
+function defaults() {
+  return {
+    version: 1,
+    profile: { name: '', about: '', theme: 'auto', accent: '#bfe3dc' },
+    settings: { xp: { easy: 5, medium: 15, hard: 40 }, focusBonus: 5, maxFocus: 3, subXP: 5, holidays: true },
+    categories: ['Работа', 'Дом', 'Здоровье', 'Учёба', 'Личное'],
+    tasks: [], goals: [], wishes: [], journal: [], events: [], reviews: [],
+    meta: { created: new Date().toISOString(), lastBackup: null }
+  };
+}
+function normalize(d) {
+  const def = defaults();
+  return { ...def, ...d,
+    profile: { ...def.profile, ...(d.profile || {}) },
+    settings: { ...def.settings, ...(d.settings || {}), xp: { ...def.settings.xp, ...((d.settings || {}).xp || {}) } },
+    meta: { ...def.meta, ...(d.meta || {}) } };
+}
+const OLD_ACCENTS = ['#5b6cff', '#7c4dff', '#e0567a', '#e8833a', '#2f9e6a', '#1e9bb5', '#55606e'];
+function load() {
+  try { const raw = localStorage.getItem(KEY); const d = raw ? normalize(JSON.parse(raw)) : defaults();
+    if (OLD_ACCENTS.includes(d.profile.accent)) d.profile.accent = '#bfe3dc'; return d; }
+  catch (e) { console.error(e); return defaults(); }
+}
+let S = load();
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch (e) { toast('Не удалось сохранить: место в браузере закончилось. Уменьшите картинки желаний или сделайте экспорт.', 'err'); }
+}
+
+/* ---------- XP и логика ---------- */
+const taskXP = t => (t.xp !== null && t.xp !== '' && t.xp !== undefined) ? Number(t.xp) : Number(S.settings.xp[t.difficulty] ?? 0);
+const totalXP = () => S.events.reduce((a, e) => a + Number(e.xp || 0), 0);
+function levelInfo(xp) { let lvl = 1, need = 100, acc = 0;
+  while (xp >= acc + need) { acc += need; lvl++; need = 100 + (lvl - 1) * 50; }
+  return { lvl, into: xp - acc, need }; }
+const nextWeekday = s => { let d = addDays(s, 1); while ([0, 6].includes(parse(d).getDay())) d = addDays(d, 1); return d; };
+function nextDate(t, doneOn) {
+  const step = s => t.repeat === 'daily' ? addDays(s, 1) : t.repeat === 'weekly' ? addDays(s, 7)
+    : t.repeat === 'monthly' ? addMonths(s, 1) : nextWeekday(s);
+  let d = t.date || doneOn; let guard = 0;
+  do { d = step(d); } while (d <= doneOn && ++guard < 5000);
+  return d;
+}
+function completeTask(id) {
+  const t = S.tasks.find(x => x.id === id); if (!t) return;
+  const d = today(), focus = t.focus === d;
+  const xp = taskXP(t) + (focus ? Number(S.settings.focusBonus) || 0 : 0);
+  S.events.push({ id: uid(), taskId: t.id, title: t.title, category: t.category || '', goalId: t.goalId || null,
+    at: new Date().toISOString(), date: d, xp, focus });
+  if (t.repeat && t.repeat !== 'none') {
+    const old = t.date || d, nd = nextDate(t, d);
+    if (t.due) t.due = addDays(t.due, diffDays(old, nd));
+    if (t.dateEnd) t.dateEnd = addDays(t.dateEnd, diffDays(old, nd));
+    t.date = nd; t.focus = null; if (t.target) t.count = 0;
+    (t.subtasks || []).forEach(s => { s.done = false; s.doneAt = null; });
+  } else { t.status = 'done'; t.doneAt = new Date().toISOString(); }
+  save(); toast(`+${xp} XP · ${t.title}`, 'xp'); checkWishes(); render();
+}
+function uncompleteTask(id) {
+  const t = S.tasks.find(x => x.id === id); if (!t) return;
+  const i = S.events.map(e => e.taskId === id && !e.subId && !e.unit).lastIndexOf(true);
+  if (i >= 0) S.events.splice(i, 1);
+  t.status = 'todo'; t.doneAt = null; if (t.target) t.count = Math.min(t.count || 0, t.target - 1); save(); render();
+}
+function incCount(id, delta) {
+  const t = S.tasks.find(x => x.id === id); if (!t || !t.target) return;
+  if (delta > 0) {
+    t.count = (t.count || 0) + 1;
+    if (t.count >= t.target) { completeTask(id); return; }
+    const xp = Number(S.settings.subXP) || 0;
+    S.events.push({ id: uid(), taskId: t.id, unit: true, title: `${t.title} · ${t.count}/${t.target}`, category: t.category || '', goalId: t.goalId || null,
+      at: new Date().toISOString(), date: today(), xp, focus: false });
+    toast(`+${xp} XP · ${t.title} ${t.count}/${t.target}`, 'xp');
+  } else {
+    if (!t.count) return; t.count--;
+    const i = S.events.map(e => e.taskId === id && e.unit).lastIndexOf(true); if (i >= 0) S.events.splice(i, 1);
+  }
+  save(); checkWishes(); render();
+}
+function checkWishes(silent) {
+  const xp = totalXP();
+  S.wishes.forEach(w => {
+    const ready = xp >= Number(w.threshold || 0) && (!(w.conditions || '').trim() || w.conditionsMet);
+    if (w.state === 'want' && ready) { w.state = 'open'; w.openedAt = new Date().toISOString();
+      if (!silent) toast(`🎁 Открыто желание: ${w.title}`, 'xp'); }
+    else if (w.state === 'open' && !ready) w.state = 'want';
+  });
+  save();
+}
+const endOf = t => t.dateEnd && t.dateEnd > (t.date || '') ? t.dateEnd : t.date;
+const planDay = t => (t.date && t.date < today() && endOf(t) >= today()) ? today() : t.date;
+function rangeText(t) { if (!t.date) return ''; const e = endOf(t); if (e === t.date) return relDate(t.date);
+  const a = parse(t.date), b = parse(e);
+  return a.getMonth() === b.getMonth() && Math.abs(diffDays(today(), t.date)) > 1 && Math.abs(diffDays(today(), e)) > 1
+    ? `${a.getDate()}–${b.getDate()} ${MONTHS_GEN[b.getMonth()].slice(0, 3)}.` : `${relDate(t.date)} – ${relDate(e)}`; }
+const isProject = t => (t.subtasks || []).some(s => s.date);
+const onDay = (t, d) => t.date && t.date <= d && (!isProject(t) || t.focus === d);
+const subProgress = t => { const s = t.subtasks || [], d = s.filter(x => x.done).length; return { done: d, total: s.length, pct: s.length ? Math.round(d / s.length * 100) : 0 }; };
+function taskFraction(t) {
+  if (t.status === 'done' || (t.repeat !== 'none' && S.events.some(e => e.taskId === t.id && !e.subId && !e.unit))) return 1;
+  if (t.target) return Math.min(1, (t.count || 0) / t.target);
+  const p = subProgress(t); return p.total ? p.done / p.total : 0;
+}
+function goalProgress(g) {
+  const ts = S.tasks.filter(t => t.goalId === g.id);
+  const fr = ts.map(taskFraction), done = fr.filter(x => x === 1).length, sum = fr.reduce((a, x) => a + x, 0);
+  return { ts, done, total: ts.length, pct: ts.length ? Math.round(sum / ts.length * 100) : 0 };
+}
+function toggleSub(tid, sid) {
+  const t = S.tasks.find(x => x.id === tid), s = t?.subtasks?.find(x => x.id === sid); if (!s) return;
+  if (!s.done) {
+    s.done = true; s.doneAt = new Date().toISOString();
+    const fs = s.focus === today(), xp = (Number(S.settings.subXP) || 0) + (fs ? Number(S.settings.focusBonus) || 0 : 0);
+    S.events.push({ id: uid(), taskId: t.id, subId: s.id, title: `${t.title} · ${s.title}`, category: t.category || '', goalId: t.goalId || null,
+      at: new Date().toISOString(), date: today(), xp, focus: fs });
+    toast(`+${xp} XP · ${s.title}`, 'xp');
+    const p = subProgress(t);
+    if (p.done === p.total && t.status === 'todo') setTimeout(() => toast(`Все шаги «${t.title}» готовы — отметьте задачу целиком 🎉`), 500);
+  } else {
+    s.done = false; s.doneAt = null;
+    const i = S.events.map(e => e.subId === s.id).lastIndexOf(true); if (i >= 0) S.events.splice(i, 1);
+  }
+  save(); checkWishes(); render();
+}
+const byDate = (a, b) => (a.date || '9999').localeCompare(b.date || '9999') || (a.createdAt || '').localeCompare(b.createdAt || '');
+
+/* ---------- общие компоненты ---------- */
+function toast(msg, cls = '') {
+  const el = document.createElement('div'); el.className = 'toast ' + cls; el.textContent = msg;
+  document.getElementById('toasts').append(el); setTimeout(() => el.remove(), 3200);
+}
+function taskRow(t, o = {}) {
+  const d = today(), overdue = t.date && endOf(t) < d && t.status !== 'done';
+  const g = t.goalId && S.goals.find(x => x.id === t.goalId);
+  const subs = t.subtasks || [], sp = subProgress(t), open = UI.open.has(t.id);
+  return `<div class="tw ${open ? 'open' : ''}"><div class="task ${t.status === 'done' ? 'done' : ''}">
+    <button class="check" data-act="toggle" data-id="${t.id}" title="${t.status === 'done' ? 'Вернуть в работу' : 'Выполнено'}">${t.status === 'done' ? icon('check') : ''}</button>
+    <div class="tbody" data-act="edit-task" data-id="${t.id}">
+      <div class="ttitle">${esc(t.title)}</div>
+      <div class="chips">
+        ${t.category ? `<span class="chip">${esc(t.category)}</span>` : ''}
+        <span class="chip xp">${taskXP(t)} XP</span>
+        ${o.showDate && t.date ? `<span class="chip ${overdue ? 'warn' : ''}">${overdue ? 'с ' + relDate(endOf(t)) : rangeText(t)}</span>` : (t.dateEnd && t.date && t.status !== 'done' ? `<span class="chip">до ${relDate(endOf(t))}</span>` : '')}
+        ${t.due && t.status !== 'done' ? `<span class="chip ${t.due < d ? 'danger' : t.due <= addDays(d, 2) ? 'warn' : ''}">дедлайн ${relDate(t.due)}</span>` : ''}
+        ${t.repeat !== 'none' ? `<span class="chip">↻ ${REPEAT[t.repeat].toLowerCase()}</span>` : ''}
+        ${g && !o.hideGoal ? `<span class="chip goal">🎯 ${esc(g.title)}</span>` : ''}
+        ${t.desc ? `<span class="chip">≡</span>` : ''}
+      </div>
+      ${t.target && t.status !== 'done' ? `<div class="tprog">${pbar(t.count || 0, t.target, { label: Math.round((t.count || 0) / t.target * 100) + '%' })}</div>` : ''}
+      ${sp.total ? `<div class="tprog">${pbar(sp.done, sp.total, { text: `${sp.done}/${sp.total} ${plural(sp.total, 'шаг', 'шага', 'шагов')}`, label: 'шаги', cls: 'steps' })}</div>` : ''}
+    </div>
+    <div class="tact">${o.extra || ''}
+      ${t.target && t.status !== 'done' ? `<span class="counter"><button class="icon" data-act="dec" data-id="${t.id}" title="−1" ${t.count ? '' : 'disabled'}>${icon('minus')}</button><button class="plus1" data-act="inc" data-id="${t.id}" title="Ещё один раз">+1</button></span>` : ''}
+      ${t.status !== 'done' && !t.target ? `<button class="icon exp" data-act="expand" data-id="${t.id}" title="${sp.total ? 'Шаги' : 'Разбить на шаги'}">${sp.total ? icon('chev') : icon('split')}</button>` : ''}
+      ${t.status !== 'done' && o.focusBtn !== false ? `<button class="icon star ${t.focus === d ? 'on' : ''}" data-act="focus" data-id="${t.id}" title="Главное на сегодня">${icon('star')}</button>` : ''}
+    </div></div>
+    ${open ? `<div class="subs">
+      ${subs.map(s => `<div class="sub ${s.done ? 'done' : ''}"><button class="check sm" data-act="sub" data-id="${t.id}" data-sub="${s.id}">${s.done ? icon('check') : ''}</button>
+        <span class="st">${esc(s.title)}</span>${s.date && !s.done ? `<span class="chip ${s.date < d ? 'warn' : ''}">${relDate(s.date)}</span>` : ''}
+        ${!s.done ? `<button class="icon star sm ${s.focus === d ? 'on' : ''}" data-act="focus-sub" data-id="${t.id}" data-sub="${s.id}" title="Главное на сегодня">${icon('star')}</button>` : ''}</div>`).join('')}
+      <form class="quick sub-add" data-form="sub" data-id="${t.id}"><input name="title" placeholder="${subs.length ? 'Ещё шаг' : 'Первый маленький шаг'} и Enter" autocomplete="off"><input type="date" name="date" title="Дата шага (необязательно)"><button class="add sm" title="Добавить шаг">${icon('plus')}</button></form>
+      ${!subs.length ? '<small>Разбейте задачу на маленькие шаги: за каждый — ' + S.settings.subXP + ' XP, а прогресс виден сразу.</small>' : ''}
+    </div>` : ''}</div>`;
+}
+function subRow(t, s) {
+  const d = today();
+  return `<div class="tw"><div class="task"><button class="check" data-act="sub" data-id="${t.id}" data-sub="${s.id}" title="Шаг выполнен"></button>
+    <div class="tbody" data-act="edit-task" data-id="${t.id}"><div class="ttitle">${esc(s.title)}</div>
+    <div class="chips"><span class="chip steps">↳ ${esc(t.title)}</span><span class="chip xp">${S.settings.subXP} XP</span>${s.date && s.date < d ? `<span class="chip warn">с ${relDate(s.date)}</span>` : ''}</div></div>
+    <div class="tact"><button class="icon star ${s.focus === d ? 'on' : ''}" data-act="focus-sub" data-id="${t.id}" data-sub="${s.id}" title="Главное на сегодня">${icon('star')}</button></div></div></div>`;
+}
+const focusSubs = d => S.tasks.filter(t => t.status === 'todo').flatMap(t => (t.subtasks || []).filter(s => !s.done && s.focus === d).map(s => [t, s]));
+const focusCount = d => S.tasks.filter(x => x.status === 'todo' && x.focus === d).length + focusSubs(d).length;
+const datedSubs = (pred) => S.tasks.filter(t => t.status === 'todo').flatMap(t => (t.subtasks || []).filter(s => !s.done && s.date && pred(s.date)).map(s => [t, s]));
+const list = (arr, fn, emptyText) => arr.length ? arr.map(fn).join('') : `<div class="empty">${emptyText}</div>`;
+function pbar(done, total, o = {}) {
+  const pct = total ? Math.min(100, done / total * 100) : 0, lab = o.text ?? `${num(done)} / ${num(total)}`;
+  if (total > 1 && total <= 24 && !o.cont)
+    return `<div class="seg ${o.cls || ''}" title="${esc(lab)}">${[...Array(total)].map((_, i) => `<i class="${i < done ? 'on' : ''}"></i>`).join('')}<b>${lab}</b></div>`;
+  return `<div class="pbar ${o.cls || ''} ${pct >= 100 ? 'full' : ''}"><i style="width:${pct}%"></i><span><b>${o.label || ''}</b><b>${lab}</b></span></div>`;
+}
+const progBar = (pct, cls = '') => `<div class="prog ${cls}"><i style="width:${Math.min(100, Math.max(0, pct))}%"></i></div>`;
+function bars(vals, labels, titles) {
+  const max = Math.max(1, ...vals);
+  return `<div class="bars ${vals.length > 14 ? 'thin' : ''}">${vals.map((v, i) => `<div class="b ${v ? '' : 'zero'}" title="${esc(titles ? titles[i] : v)}"><i style="--h:${v / max * 100}%"></i></div>`).join('')}</div>
+    ${labels ? `<div class="blabels">${labels.map(l => `<span>${l}</span>`).join('')}</div>` : ''}`;
+}
+const catOptions = sel => `<option value="">Без категории</option>` + S.categories.map(c => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join('');
+
+/* ---------- модальные окна ---------- */
+const dlg = document.getElementById('modal');
+function openModal(title, body, onSubmit, extra = '', submitText = 'Сохранить') {
+  dlg.innerHTML = `<form class="mform"><h3>${title}</h3>${body}
+    <div class="mbtns">${extra}<span class="sp"></span><button type="button" class="btn ghost" data-close>Отмена</button>
+    <button class="btn primary" type="submit">${submitText}</button></div></form>`;
+  const f = dlg.querySelector('form');
+  f.onsubmit = e => { e.preventDefault(); if (onSubmit(new FormData(f), f) !== false) { dlg.close(); save(); render(); } };
+  f.querySelector('[data-close]').onclick = () => dlg.close();
+  dlg.showModal(); f.querySelector('input:not([type=hidden]),textarea')?.focus();
+  return f;
+}
+
+function taskModal(id, preset = {}) {
+  const t = id ? S.tasks.find(x => x.id === id) : { title: '', desc: '', category: '', date: today(), due: '', repeat: 'none', difficulty: 'medium', xp: '', goalId: '', ...preset };
+  if (!t) return;
+  const body = `
+    <label>Название<input name="title" required value="${esc(t.title)}"></label>
+    <label>Описание<textarea name="desc" rows="3">${esc(t.desc)}</textarea></label>
+    <div class="row2">
+      <label>Категория<select name="category">${catOptions(t.category)}</select></label>
+      <label>Сложность<select name="difficulty">${Object.entries(DIFF).map(([k, v]) => `<option value="${k}" ${k === t.difficulty ? 'selected' : ''}>${v} · ${S.settings.xp[k]} XP</option>`).join('')}</select></label>
+    </div>
+    <label>Когда займусь</label>
+    <div class="rpick" id="rpick"></div>
+    <input type="hidden" name="date" value="${t.date || ''}"><input type="hidden" name="dateEnd" value="${t.dateEnd || ''}">
+    <div class="row2">
+      <label>Дедлайн<input type="date" name="due" value="${t.due || ''}"><small>До какого дня точно нужно успеть. На календарике — красная точка.</small></label>
+      <label>Повторение<select name="repeat">${Object.entries(REPEAT).map(([k, v]) => `<option value="${k}" ${k === t.repeat ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+    </div>
+    <div class="row2">
+      <label>Своё значение XP<input type="number" name="xp" min="0" placeholder="по сложности" value="${t.xp ?? ''}"></label>
+      <label>Сколько раз сделать<input type="number" name="target" min="1" max="1000" placeholder="1 — обычная задача" value="${t.target || ''}"></label>
+    </div>
+    <small style="display:block;margin:-4px 0 14px">«Сколько раз» — для задач вида «прочитать 10 глав»: появится прогресс-бар и кнопка +1. За каждый раз — ${S.settings.subXP} XP, за всё целиком — XP задачи.</small>
+    <label>Цель<select name="goalId"><option value="">— не связана —</option>${S.goals.filter(g => g.status !== 'archived' || g.id === t.goalId).map(g => `<option value="${g.id}" ${g.id === t.goalId ? 'selected' : ''}>${esc(g.title)}</option>`).join('')}</select></label>
+    <label>Шаги — если задача большая, разбейте её на маленькие</label>
+    <div id="steps"></div>
+    <div class="row" style="margin-bottom:6px;flex-wrap:nowrap"><input id="stepNew" placeholder="Новый шаг и Enter" autocomplete="off"><button type="button" class="btn sm" id="stepAdd">+ Шаг</button></div>
+    <small style="display:block;margin-bottom:14px">За каждый шаг — ${S.settings.subXP} XP. Шагу можно поставить дату: он появится в календаре и на «Сегодня».</small>
+    ${id && t.status === 'done' ? `<p class="muted">Выполнена ${t.doneAt ? fmt(ds(new Date(t.doneAt))) : ''}</p>` : ''}`;
+  const extra = id ? `<button type="button" class="btn danger" id="delTask">Удалить</button>` : '';
+  const f = openModal(id ? 'Задача' : 'Новая задача', body, fd => {
+    const v = Object.fromEntries(fd);
+    const data = { title: v.title.trim(), desc: v.desc.trim(), category: v.category, date: v.date || null, dateEnd: v.date && v.dateEnd > v.date ? v.dateEnd : null, due: v.due || null,
+      repeat: v.repeat, difficulty: v.difficulty, xp: v.xp === '' ? null : Number(v.xp), goalId: v.goalId || null,
+      target: +v.target > 1 ? +v.target : null, count: Math.min(t.count || 0, Math.max(0, (+v.target || 1) - 1)),
+      subtasks: steps.filter(s => s.title.trim()).map(s => ({ ...s, title: s.title.trim(), date: s.date || null })) };
+    if (!data.title) return false;
+    if (data.repeat !== 'none' && !data.date) { data.date = today(); toast('Для повторяющейся задачи поставил дату — сегодня'); }
+    if (id) Object.assign(t, data);
+    else S.tasks.push({ id: uid(), status: 'todo', focus: null, createdAt: new Date().toISOString(), ...data });
+  }, extra);
+  rangePicker(f);
+  let steps = (t.subtasks || []).map(s => ({ ...s }));
+  const box = f.querySelector('#steps'), nw = f.querySelector('#stepNew');
+  const drawSteps = () => box.innerHTML = steps.map((s, i) => `<div class="steprow ${s.done ? 'done' : ''}"><span class="num">${s.done ? icon('check') : i + 1}</span>
+    <input data-i="${i}" data-k="title" value="${esc(s.title)}"><input type="date" data-i="${i}" data-k="date" value="${s.date || ''}">
+    <button type="button" class="icon" data-up="${i}" title="Выше" ${i ? '' : 'disabled'}>${icon('up')}</button><button type="button" class="icon" data-rm="${i}" title="Удалить шаг">${icon('x')}</button></div>`).join('');
+  const addStep = () => { const v = nw.value.trim(); if (!v) return; steps.push({ id: uid(), title: v, done: false, date: null }); nw.value = ''; drawSteps(); nw.focus(); };
+  box.addEventListener('input', e => { const el = e.target; if (el.dataset.i) steps[+el.dataset.i][el.dataset.k] = el.value; });
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.rm) steps.splice(+b.dataset.rm, 1);
+    if (b.dataset.up) { const i = +b.dataset.up; [steps[i - 1], steps[i]] = [steps[i], steps[i - 1]]; }
+    drawSteps(); });
+  nw.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addStep(); } });
+  f.querySelector('#stepAdd').onclick = addStep;
+  drawSteps();
+  if (preset.focusSteps) nw.focus();
+  if (id) f.querySelector('#delTask').onclick = () => {
+    if (!confirm('Удалить задачу? История выполнений и XP останутся.')) return;
+    S.tasks = S.tasks.filter(x => x.id !== id); dlg.close(); save(); render();
+  };
+}
+
+
+/* ---------- мини-календарь с выбором промежутка ---------- */
+function rangePicker(f) {
+  const box = f.querySelector('#rpick'), iS = f.querySelector('[name=date]'), iE = f.querySelector('[name=dateEnd]'), iDue = f.querySelector('[name=due]');
+  let waitEnd = false, s = iS.value || null, e = iE.value || null, cur = (s || today()).slice(0, 8) + '01';
+  const set = (a, b) => { s = a; e = b && a && b > a ? b : null; iS.value = s || ''; iE.value = e || ''; draw(); };
+  function draw() {
+    const T = today(), first = parse(cur), from = weekStart(cur), lastDay = ds(new Date(first.getFullYear(), first.getMonth() + 1, 0)),
+      to = addDays(weekStart(lastDay), 6), due = iDue.value, n = diffDays(from, to) + 1;
+    const days = [...Array(n)].map((_, i) => { const d = addDays(from, i), p = parse(d), cls = [];
+      if (p.getMonth() !== first.getMonth()) cls.push('other'); if (d === T) cls.push('today');
+      if (s && d === s) cls.push('s'); if (e && d === e) cls.push('e'); if (s && e && d > s && d < e) cls.push('in');
+      if (s && !e && d === s) cls.push('one'); if (d < T) cls.push('past');
+      return `<button type="button" class="${cls.join(' ')}" data-d="${d}">${p.getDate()}${d === due ? '<i class="duedot"></i>' : ''}</button>`; }).join('');
+    const len = s ? diffDays(s, e || s) + 1 : 0;
+    const sum = !s ? 'Без даты — задача будет в «Без даты»' : !e ? `${fmt(s, { weekday: 'short', day: 'numeric', month: 'long' })} · один день`
+      : `${fmt(s, { day: 'numeric', month: 'long' })} – ${fmt(e, { day: 'numeric', month: 'long' })} · ${len} ${plural(len, 'день', 'дня', 'дней')}`;
+    box.innerHTML = `<div class="rp-left"><div class="rp-head"><button type="button" class="icon" data-nav="-1">${icon('left')}</button><b>${MONTHS[first.getMonth()]} ${first.getFullYear()}</b><button type="button" class="icon" data-nav="1">${icon('right')}</button></div>
+      <div class="rp-dow">${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(x => `<span>${x}</span>`).join('')}</div><div class="rp-grid">${days}</div></div>
+      <div class="rp-side"><div class="rp-sum">${sum}</div>
+        <div class="rp-quick">
+          <button type="button" class="btn sm" data-q="today">Сегодня</button><button type="button" class="btn sm" data-q="tomorrow">Завтра</button>
+          <button type="button" class="btn sm" data-q="week">Эта неделя</button><button type="button" class="btn sm" data-q="next">След. неделя</button>
+          ${due ? `<button type="button" class="btn sm" data-q="todue">До дедлайна</button>` : ''}<button type="button" class="btn sm ghost" data-q="none">Без даты</button></div>
+        <small>Нажмите день начала, потом день окончания. Задача будет в «Сегодня» каждый день этого промежутка, пока не выполнена.</small></div>`;
+  }
+  box.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.nav) { cur = addMonths(cur, +b.dataset.nav); return draw(); }
+    const T = today(), ws = weekStart(T);
+    if (b.dataset.q) { const q = b.dataset.q; waitEnd = false;
+      if (q === 'today') set(T, null); if (q === 'tomorrow') set(addDays(T, 1), null);
+      if (q === 'week') set(T, addDays(ws, 6)); if (q === 'next') set(addDays(ws, 7), addDays(ws, 13));
+      if (q === 'todue') set(s && s <= iDue.value ? s : T, iDue.value); if (q === 'none') set(null, null);
+      if (s) cur = s.slice(0, 8) + '01'; return draw(); }
+    const d = b.dataset.d; if (!d) return;
+    if (!waitEnd || d < s) { set(d, null); waitEnd = true; }
+    else if (d === s) { set(d, null); waitEnd = false; }
+    else { set(s, d); waitEnd = false; }
+  });
+  iDue.addEventListener('change', draw);
+  draw();
+}
+
+function goalModal(id) {
+  const g = id ? S.goals.find(x => x.id === id) : { title: '', desc: '', due: '', status: 'active' };
+  const candidates = S.tasks.filter(t => t.status === 'todo' || t.goalId === id).sort(byDate);
+  const body = `
+    <label>Цель<input name="title" required value="${esc(g.title)}" placeholder="Например: пробежать 10 км"></label>
+    <label>Описание<textarea name="desc" rows="3" placeholder="Зачем это и как пойму, что достиг">${esc(g.desc)}</textarea></label>
+    <div class="row2">
+      <label>Срок<input type="date" name="due" value="${g.due || ''}"></label>
+      <label>Состояние<select name="status">${[['active', 'В работе'], ['done', 'Достигнута'], ['archived', 'В архиве']].map(([k, v]) => `<option value="${k}" ${k === g.status ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+    </div>
+    <label>Связанные задачи — по ним считается прогресс</label>
+    <div class="checklist">${candidates.length ? candidates.map(t => {
+      const other = t.goalId && t.goalId !== id ? S.goals.find(x => x.id === t.goalId) : null;
+      return `<label class="inline"><input type="checkbox" name="tasks" value="${t.id}" ${t.goalId === id && id ? 'checked' : ''}> ${esc(t.title)} ${other ? `<small>(сейчас: ${esc(other.title)})</small>` : ''}${t.status === 'done' ? ' <small>✓</small>' : ''}</label>`;
+    }).join('') : '<small>Пока нет задач. Их можно добавить прямо из карточки цели.</small>'}</div>`;
+  const extra = id ? `<button type="button" class="btn danger" id="delGoal">Удалить</button>` : '';
+  const f = openModal(id ? 'Цель' : 'Новая цель', body, fd => {
+    const v = Object.fromEntries(fd), picked = fd.getAll('tasks');
+    const data = { title: v.title.trim(), desc: v.desc.trim(), due: v.due || null, status: v.status };
+    if (!data.title) return false;
+    let gid = id;
+    if (id) { if (data.status === 'done' && g.status !== 'done') data.doneAt = new Date().toISOString(); Object.assign(g, data); }
+    else { gid = uid(); S.goals.push({ id: gid, createdAt: new Date().toISOString(), ...data }); }
+    S.tasks.forEach(t => { if (picked.includes(t.id)) t.goalId = gid; else if (t.goalId === gid && candidates.includes(t)) t.goalId = null; });
+  }, extra);
+  if (id) f.querySelector('#delGoal').onclick = () => {
+    if (!confirm('Удалить цель? Задачи останутся, просто отвяжутся от неё.')) return;
+    S.goals = S.goals.filter(x => x.id !== id); S.tasks.forEach(t => { if (t.goalId === id) t.goalId = null; });
+    dlg.close(); save(); render();
+  };
+}
+
+function resizeImage(file, max = 800) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => { const img = new Image(); img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .82)); };
+      img.onerror = rej; img.src = r.result; };
+    r.onerror = rej; r.readAsDataURL(file);
+  });
+}
+function wishModal(id) {
+  const w = id ? S.wishes.find(x => x.id === id) : { title: '', desc: '', image: '', threshold: 500, conditions: '', conditionsMet: false, state: 'want' };
+  let image = w.image;
+  const body = `
+    <label>Желание<input name="title" required value="${esc(w.title)}" placeholder="Например: новые наушники"></label>
+    <label>Описание<textarea name="desc" rows="2">${esc(w.desc)}</textarea></label>
+    <label>Картинка<input type="file" accept="image/*" id="wimg"></label>
+    <div id="wprev" class="row" style="margin-bottom:10px"></div>
+    <div class="row2">
+      <label>Порог XP<input type="number" name="threshold" min="0" value="${w.threshold}"><small>Всего набрано сейчас: ${num(totalXP())} XP</small></label>
+      <label>Состояние<select name="state">${Object.entries(WISH_STATE).map(([k, v]) => `<option value="${k}" ${k === w.state ? 'selected' : ''}>${v}</option>`).join('')}</select><small>Меняется само, когда порог достигнут</small></label>
+    </div>
+    <label>Дополнительные условия<textarea name="conditions" rows="2" placeholder="Например: закрыть цель «Курс по Python»">${esc(w.conditions)}</textarea></label>
+    <label class="inline"><input type="checkbox" name="conditionsMet" ${w.conditionsMet ? 'checked' : ''}> Условия выполнены</label>`;
+  const extra = id ? `<button type="button" class="btn danger" id="delWish">Удалить</button>` : '';
+  const f = openModal(id ? 'Желание' : 'Новое желание', body, fd => {
+    const v = Object.fromEntries(fd);
+    const data = { title: v.title.trim(), desc: v.desc.trim(), image, threshold: Number(v.threshold) || 0,
+      conditions: v.conditions.trim(), conditionsMet: !!v.conditionsMet, state: v.state };
+    if (!data.title) return false;
+    if (data.state === 'got' && w.state !== 'got') data.gotAt = new Date().toISOString();
+    if (id) Object.assign(w, data); else S.wishes.push({ id: uid(), createdAt: new Date().toISOString(), ...data });
+    checkWishes();
+  }, extra);
+  const prev = () => f.querySelector('#wprev').innerHTML = image ? `<img src="${image}" style="height:80px;border-radius:10px"><button type="button" class="btn sm" id="wrm">Убрать</button>` : '';
+  f.addEventListener('click', e => { if (e.target.id === 'wrm') { image = ''; prev(); } });
+  f.querySelector('#wimg').onchange = async e => { const file = e.target.files[0]; if (!file) return;
+    try { image = await resizeImage(file); prev(); } catch { toast('Не получилось прочитать картинку', 'err'); } };
+  prev();
+  if (id) f.querySelector('#delWish').onclick = () => { if (!confirm('Удалить желание?')) return;
+    S.wishes = S.wishes.filter(x => x.id !== id); dlg.close(); save(); render(); };
+}
+
+function journalModal(id, date) {
+  const j = id ? S.journal.find(x => x.id === id) : { date: date || today(), text: '', mood: null };
+  let mood = j.mood;
+  const body = `
+    <label>Дата<input type="date" name="date" required value="${j.date}"></label>
+    <label>Настроение (по желанию)</label>
+    <div class="moods" id="jm" style="margin-bottom:12px">${MOODS.map((m, i) => `<button type="button" data-v="${i + 1}" class="${mood === i + 1 ? 'on' : ''}">${m}</button>`).join('')}</div>
+    <label>Что было сделано, что заметил<textarea name="text" rows="8">${esc(j.text)}</textarea></label>`;
+  const extra = id ? `<button type="button" class="btn danger" id="delJ">Удалить</button>` : '';
+  const f = openModal('Запись дня', body, fd => {
+    const v = Object.fromEntries(fd);
+    if (!v.text.trim() && !mood) return false;
+    const data = { date: v.date, text: v.text, mood };
+    if (id) Object.assign(j, data); else S.journal.push({ id: uid(), ...data });
+  }, extra);
+  f.querySelector('#jm').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    mood = mood === +b.dataset.v ? null : +b.dataset.v;
+    f.querySelectorAll('#jm button').forEach(x => x.classList.toggle('on', +x.dataset.v === mood)); };
+  if (id) f.querySelector('#delJ').onclick = () => { if (!confirm('Удалить запись?')) return;
+    S.journal = S.journal.filter(x => x.id !== id); dlg.close(); save(); render(); };
+}
+
+/* ---------- экраны ---------- */
+const UI = { taskTab: 'plan', cat: '', q: '', weekOff: 0, wishTab: 'all', journalQ: '', histN: 50, open: new Set(), calMode: 'month', calMonth: today().slice(0, 8) + '01', calWeek: weekStart(today()), calDay: today() };
+
+function vToday() {
+  const d = today(), todo = S.tasks.filter(t => t.status === 'todo');
+  const focus = todo.filter(t => t.focus === d);
+  const rest = todo.filter(t => t.focus !== d && onDay(t, d)).sort(byDate);
+  const dayDone = S.events.filter(e => e.date === d && !e.unit).length, dayLeft = todo.filter(t => onDay(t, d) || t.focus === d).length + datedSubs(x => x <= d).length;
+  const doneToday = S.events.filter(e => e.date === d).reverse().reduce((acc, e) => {
+    if (e.unit) { const g = acc.find(x => x.unitOf === e.taskId); if (g) { g.xp += e.xp; g.n++; return acc; }
+      const t = S.tasks.find(x => x.id === e.taskId); acc.push({ ...e, unitOf: e.taskId, n: 1, title: t ? t.title : e.title.split(' · ')[0] }); return acc; }
+    acc.push(e); return acc; }, []).map(e => e.unitOf ? { ...e, title: `${e.title} · ×${e.n}` } : e);
+  const xpToday = S.events.filter(e => e.date === d).reduce((a, e) => a + e.xp, 0);
+  const weekFocus = S.reviews.find(r => r.weekStart === addDays(weekStart(d), -7))?.nextFocus;
+  const j = S.journal.find(x => x.date === d) || { text: '', mood: null };
+  const inboxN = todo.filter(t => !t.date && !isProject(t)).length;
+  const hour = new Date().getHours();
+  const hi = hour < 5 ? 'Доброй ночи' : hour < 12 ? 'Доброе утро' : hour < 18 ? 'Добрый день' : 'Добрый вечер';
+  const needBackup = (S.tasks.length + S.journal.length) > 5 && (!S.meta.lastBackup || diffDays(S.meta.lastBackup.slice(0, 10), d) > 14);
+  const fresh = !S.tasks.length && !S.events.length;
+  return `
+  <div class="hero"><div><small>${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}</small>
+    <h1>${hi}${S.profile.name ? ', ' + esc(S.profile.name) : ''}!</h1></div><span class="sp"></span>
+    <a href="#profile" class="avatar gloss" style="text-decoration:none">${esc((S.profile.name || '✦').slice(0, 1).toUpperCase())}</a></div>
+  <small>Всего набрано</small>
+  <div class="big">${num(totalXP())}<span> XP</span></div>
+  <div class="pills"><span class="pill tint">+${num(xpToday)} сегодня</span><span class="pill">уровень ${levelInfo(totalXP()).lvl}</span>
+    <span class="sp"></span>
+    <button class="pill big-btn dark" data-act="new-task"><span class="c">${icon('plus')}</span>Задача</button>
+    <a class="pill big-btn" href="#week"><span class="c">${icon('arrow')}</span>Обзор недели</a></div>
+  ${dayDone + dayLeft ? `<div class="card dayprog"><div class="row"><h2>План на сегодня</h2><span class="sp"></span><small>${dayLeft ? `осталось ${dayLeft}` : 'всё сделано 🎉'}</small></div>
+    ${pbar(dayDone, dayDone + dayLeft, { cont: true, label: Math.round(dayDone / (dayDone + dayLeft) * 100) + '%', text: `${dayDone} из ${dayDone + dayLeft}`, cls: 'big' })}</div>` : ''}
+  ${fresh ? `<div class="banner"><b>С чего начать.</b> Добавьте пару дел ниже, отметьте звёздочкой 1–3 главных. Идеи без даты кидайте в «Без даты», а мечты с порогом XP — в «Желания». Правила начисления XP меняются в «Профиле».</div>` : ''}
+  ${needBackup ? `<div class="banner row"><span>Данные хранятся только в этом браузере. Давно не было резервной копии.</span><span class="sp"></span><button class="btn sm" data-act="export">Сохранить копию</button></div>` : ''}
+  ${weekFocus ? `<div class="banner lav">🧭 <b>Фокус недели:</b> ${esc(weekFocus)}</div>` : ''}
+  <div class="card gloss">
+    <div class="row"><h2>Главное на сегодня</h2><span class="sp"></span><span class="chip">${focusCount(d)} из ${S.settings.maxFocus}</span></div>
+    ${focus.length || focusSubs(d).length ? focus.map(t => taskRow(t)).join('') + focusSubs(d).map(([t, s]) => subRow(t, s)).join('') : '<div class="empty">Выберите 1–3 главные задачи или шага — нажмите ★ ниже. Остальное подождёт, и это нормально.</div>'}
+  </div>
+  <div class="card">
+    <h2>Ещё на сегодня</h2>
+    <form class="quick" data-form="quick" style="margin-bottom:10px">
+      <input name="title" placeholder="Новая задача на сегодня и Enter" autocomplete="off">
+      <select name="difficulty">${Object.entries(DIFF).map(([k, v]) => `<option value="${k}" ${k === 'medium' ? 'selected' : ''}>${v}</option>`).join('')}</select>
+      <button class="add" title="Добавить">${icon('plus')}</button>
+    </form>
+    ${(() => { const ss = datedSubs(x => x <= d).filter(([t, s]) => s.focus !== d); return rest.length || ss.length ? rest.map(t => taskRow(t, { showDate: t.date < d })).join('') + ss.map(([t, s]) => subRow(t, s)).join('') : '<div class="empty">На сегодня больше ничего нет.</div>'; })()}
+    ${inboxN ? `<p style="margin:10px 0 0"><a href="#inbox" class="muted">💡 Без даты: ${inboxN} — можно что-то взять</a></p>` : ''}
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h2>Сделано сегодня</h2>
+      ${doneToday.length ? doneToday.map(e => `<div class="task done"><span class="check">${icon('check')}</span><div class="tbody" style="cursor:default"><div class="ttitle">${esc(e.title)}</div></div><span class="chip xp">+${e.xp}${e.focus ? ' ★' : ''}</span></div>`).join('') : '<div class="empty">Пока ничего — и это тоже нормально.</div>'}
+    </div>
+    <div class="card">
+      <div class="row"><h2>Запись дня</h2><span class="sp"></span>
+        <div class="moods">${MOODS.map((m, i) => `<button data-act="mood" data-v="${i + 1}" class="${j.mood === i + 1 ? 'on' : ''}" title="Настроение">${m}</button>`).join('')}</div></div>
+      <form data-form="jtoday"><textarea id="jt" name="text" rows="5" placeholder="Что сделал, что получилось, о чём думаю…">${esc(j.text)}</textarea>
+      <div class="row" style="margin-top:8px"><small>Сохраняется, когда уходите из поля</small><span class="sp"></span><button class="btn sm">Сохранить</button></div></form>
+    </div>
+  </div>`;
+}
+
+function vTasks() {
+  const d = today();
+  let ts = S.tasks.filter(t => (!UI.cat || t.category === UI.cat) && (!UI.q || (t.title + ' ' + (t.desc || '')).toLowerCase().includes(UI.q.toLowerCase())));
+  let content;
+  if (UI.taskTab === 'plan') {
+    const todo = ts.filter(t => t.status === 'todo' && t.date && !isProject(t)).map(t => ({ t, p: endOf(t) < d ? t.date : planDay(t) })).sort((a, b) => a.p.localeCompare(b.p)), we = addDays(weekStart(d), 6);
+    const by = f => todo.filter(x => f(x.p, x.t)).map(x => x.t);
+    const groups = [['Большие задачи — идут по шагам', ts.filter(t => t.status === 'todo' && isProject(t)).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'))], ['С прошлых дней', by((p, t) => endOf(t) < d)], ['Сегодня', by((p, t) => p === d && endOf(t) >= d)], ['Завтра', by(p => p === addDays(d, 1))],
+      ['До конца недели', by(p => p > addDays(d, 1) && p <= we)], ['Позже', by(p => p > we && p > addDays(d, 1))]];
+    content = groups.some(g => g[1].length) ? groups.filter(g => g[1].length).map(([n, a]) => `<div class="grp">${n} · ${a.length}</div>${a.map(t => taskRow(t, { showDate: true })).join('')}`).join('') : '<div class="empty">Запланированных задач нет.</div>';
+  } else if (UI.taskTab === 'done') {
+    const done = ts.filter(t => t.status === 'done').sort((a, b) => (b.doneAt || '').localeCompare(a.doneAt || ''));
+    content = list(done, t => taskRow(t), 'Выполненных пока нет.');
+  } else {
+    content = list(ts.slice().sort(byDate), t => taskRow(t, { showDate: true }), 'Задач нет.');
+  }
+  const inboxN = S.tasks.filter(t => t.status === 'todo' && !t.date && !isProject(t)).length;
+  return `<h1>Задачи</h1><p class="sub">Всё запланированное. Нажмите на задачу, чтобы изменить.</p>
+  <div class="row" style="margin-bottom:14px">
+    <div class="tabs">${[['plan', 'В плане'], ['done', 'Выполненные'], ['all', 'Все']].map(([k, v]) => `<button data-act="task-tab" data-v="${k}" class="${UI.taskTab === k ? 'on' : ''}">${v}</button>`).join('')}</div>
+    <span class="sp"></span><button class="btn primary" data-act="new-task">+ Задача</button>
+  </div>
+  <div class="row" style="margin-bottom:14px">
+    <input data-filter="q" placeholder="Поиск…" value="${esc(UI.q)}" style="max-width:260px">
+    <select data-filter="cat" style="max-width:200px"><option value="">Все категории</option>${S.categories.map(c => `<option ${c === UI.cat ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+  </div>
+  <div class="card">${content}</div>
+  ${inboxN && UI.taskTab === 'plan' ? `<p><a href="#inbox" class="muted">💡 Ещё ${inboxN} ${plural(inboxN, 'задача', 'задачи', 'задач')} без даты →</a></p>` : ''}`;
+}
+
+function vInbox() {
+  const d = today(), ts = S.tasks.filter(t => t.status === 'todo' && !t.date && !isProject(t)).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+  const btns = t => `<button class="btn sm" data-act="plan" data-id="${t.id}" data-to="${d}">Сегодня</button><button class="btn sm" data-act="plan" data-id="${t.id}" data-to="${addDays(d, 1)}">Завтра</button>`;
+  return `<h1>Без даты</h1><p class="sub">Идеи и дела, которые пока не нужно ставить в календарь. Когда придёт время — перенесите в план.</p>
+  <div class="card">
+    <form class="quick" data-form="inbox" style="margin-bottom:10px">
+      <input name="title" placeholder="Идея или дело на когда-нибудь и Enter" autocomplete="off">
+      <select name="category">${catOptions('')}</select><button class="add" title="Добавить">${icon('plus')}</button>
+    </form>
+    ${list(ts, t => taskRow(t, { focusBtn: false, extra: btns(t) }), 'Здесь пусто. Сюда удобно скидывать всё, что пришло в голову.')}
+  </div>`;
+}
+
+function vWeek() {
+  const d = today(), ws = addDays(weekStart(d), UI.weekOff * 7), we = addDays(ws, 6), isCur = UI.weekOff === 0;
+  const ev = S.events.filter(e => e.date >= ws && e.date <= we);
+  const days = [...Array(7)].map((_, i) => addDays(ws, i));
+  const xpDays = days.map(x => ev.filter(e => e.date === x).reduce((a, e) => a + e.xp, 0));
+  const limit = we < d ? we : d;
+  const pending = UI.weekOff <= 0 ? S.tasks.filter(t => t.status === 'todo' && t.date && endOf(t) <= limit && !isProject(t)).sort(byDate) : [];
+  const r = S.reviews.find(x => x.weekStart === ws) || {};
+  const prevFocus = S.reviews.find(x => x.weekStart === addDays(ws, -7))?.nextFocus;
+  const nextMon = addDays(weekStart(d), 7);
+  const moveBtns = t => `<button class="btn sm" data-act="plan" data-id="${t.id}" data-to="${addDays(d, 1)}">Завтра</button><button class="btn sm" data-act="plan" data-id="${t.id}" data-to="${nextMon}">След. неделя</button><button class="btn sm" data-act="plan" data-id="${t.id}" data-to="">Без даты</button>`;
+  const past = S.reviews.filter(x => x.weekStart !== ws).sort((a, b) => b.weekStart.localeCompare(a.weekStart));
+  return `<h1>Еженедельный обзор</h1>
+  <div class="row" style="margin-bottom:18px"><button class="btn sm" data-act="week" data-v="-1">←</button>
+    <b>${fmt(ws, { day: 'numeric', month: 'short' })} — ${fmt(we, { day: 'numeric', month: 'short' })}</b>
+    <button class="btn sm" data-act="week" data-v="1">→</button>${!isCur ? `<button class="btn sm ghost" data-act="week" data-v="0">Эта неделя</button>` : ''}</div>
+  ${prevFocus ? `<div class="banner">🧭 Фокус, который ставили на эту неделю: <b>${esc(prevFocus)}</b></div>` : ''}
+  <div class="stats">
+    <div class="stat gloss"><b>${ev.length}</b><span>${plural(ev.length, 'дело сделано', 'дела сделано', 'дел сделано')}</span></div>
+    <div class="stat"><b>${num(ev.reduce((a, e) => a + e.xp, 0))}</b><span>XP за неделю</span></div>
+    <div class="stat"><b>${new Set(ev.map(e => e.date)).size}</b><span>активных дней</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h2>По дням</h2>${bars(xpDays, days.map(x => fmt(x, { weekday: 'short' })), days.map((x, i) => `${fmt(x)}: ${xpDays[i]} XP`))}
+      <div class="grp" style="margin-top:16px">Что получилось</div>
+      ${ev.length ? ev.slice().reverse().slice(0, 30).map(e => `<div class="row" style="padding:3px 0"><span>✓ ${esc(e.title)}</span><span class="sp"></span><small>${fmt(e.date, { weekday: 'short' })} · +${e.xp}</small></div>`).join('') : '<small>На этой неделе отметок нет.</small>'}
+    </div>
+    <div class="card"><h2>Не доделано — куда перенести?</h2>
+      ${UI.weekOff > 0 ? '<small>Неделя ещё впереди.</small>' : list(pending, t => taskRow(t, { showDate: true, focusBtn: false, extra: moveBtns(t) }), 'Всё разобрано 🙌')}
+    </div>
+  </div>
+  <div class="card"><h2>Мысли о неделе</h2>
+    <form data-form="review" data-ws="${ws}">
+      <label>Что получилось и чем доволен<textarea name="wins" rows="3">${esc(r.wins)}</textarea></label>
+      <label>Что перенести или отпустить<textarea name="carry" rows="2">${esc(r.carry)}</textarea></label>
+      <label>На чём сосредоточиться на следующей неделе<input name="nextFocus" value="${esc(r.nextFocus)}" placeholder="Одна-две вещи — будут видны на экране «Сегодня»"></label>
+      <button class="btn primary">Сохранить обзор</button>
+    </form></div>
+  ${past.length ? `<div class="card"><details><summary>Прошлые обзоры (${past.length})</summary>${past.map(x => `<div class="entry"><b>Неделя с ${fmt(x.weekStart)}</b>${x.wins ? `<p>✓ ${esc(x.wins)}</p>` : ''}${x.carry ? `<p>↪ ${esc(x.carry)}</p>` : ''}${x.nextFocus ? `<p>🧭 ${esc(x.nextFocus)}</p>` : ''}</div>`).join('')}</details></div>` : ''}`;
+}
+
+function vGoals() {
+  const d = today(), active = S.goals.filter(g => g.status === 'active'), other = S.goals.filter(g => g.status !== 'active');
+  const card = g => { const p = goalProgress(g), left = g.due ? diffDays(d, g.due) : null;
+    return `<div class="card">
+      <div class="row"><h2 style="margin:0">${g.status === 'done' ? '🏆 ' : ''}${esc(g.title)}</h2><span class="sp"></span>
+        ${g.due ? `<span class="chip ${left < 0 && g.status === 'active' ? 'warn' : ''}">${g.status !== 'active' ? 'срок ' + fmt(g.due) : left > 0 ? `осталось ${left} ${plural(left, 'день', 'дня', 'дней')}` : left === 0 ? 'срок сегодня' : 'срок прошёл ' + fmt(g.due)}</span>` : ''}
+        <button class="icon" data-act="goal-edit" data-id="${g.id}" title="Изменить">${icon('edit')}</button></div>
+      ${g.desc ? `<p class="muted" style="margin:8px 0 0;white-space:pre-wrap">${esc(g.desc)}</p>` : ''}
+      <div class="row" style="margin:14px 0 8px"><small>Сделано ${p.done} из ${p.total}</small><span class="sp"></span><small>осталось ${p.total - p.done}</small></div>
+      <div class="split">${p.pct >= 100 ? `<span class="a" style="flex:1">100% · готово</span>` : p.pct === 0 ? `<span class="b" style="flex:1;justify-content:flex-start">0%</span>`
+        : `<span class="a" style="flex:${p.pct}">${p.pct}%</span><span class="mid">››</span><span class="b" style="flex:${100 - p.pct}">${100 - p.pct}%</span>`}</div>
+      <div style="margin-top:10px">${p.ts.length ? p.ts.sort(byDate).map(t => taskRow(t, { showDate: true, hideGoal: true })).join('') : '<small>Добавьте задачи — прогресс будет считаться по ним.</small>'}</div>
+      <div class="row" style="margin-top:10px"><button class="btn sm" data-act="new-task" data-goal="${g.id}">+ Задача к цели</button>
+      ${g.status === 'active' && p.total && p.pct === 100 ? `<button class="btn sm primary" data-act="goal-done" data-id="${g.id}">Отметить цель достигнутой 🏆</button>` : ''}</div>
+    </div>`; };
+  return `<div class="row"><div><h1>Цели</h1><p class="sub">Прогресс считается по связанным задачам.</p></div><span class="sp"></span><button class="btn primary" data-act="goal-new">+ Цель</button></div>
+  ${active.length ? active.map(card).join('') : '<div class="empty">Целей пока нет. Цель — это то, к чему ведут несколько задач.</div>'}
+  ${other.length ? `<details class="card"><summary>Достигнутые и архив (${other.length})</summary><div style="margin-top:12px">${other.map(card).join('')}</div></details>` : ''}`;
+}
+
+function vWishes() {
+  const xp = totalXP();
+  const ws = S.wishes.filter(w => UI.wishTab === 'all' || w.state === UI.wishTab)
+    .sort((a, b) => ({ open: 0, want: 1, got: 2 }[a.state] - { open: 0, want: 1, got: 2 }[b.state]) || a.threshold - b.threshold);
+  const card = w => { const pct = w.threshold ? xp / w.threshold * 100 : 100;
+    return `<div class="card wish ${w.state}">
+      <div class="img ${w.image ? '' : 'gloss'}" data-act="wish-edit" data-id="${w.id}" style="cursor:pointer">${w.image ? `<img src="${w.image}" alt="">` : icon('wishes')}</div>
+      <div class="wb">
+        <div class="row"><span class="badge ${w.state}">${WISH_STATE[w.state]}</span><span class="sp"></span><button class="icon" data-act="wish-edit" data-id="${w.id}">${icon('edit')}</button></div>
+        <b>${esc(w.title)}</b>
+        ${w.desc ? `<small style="white-space:pre-wrap">${esc(w.desc)}</small>` : ''}
+        ${w.state !== 'got' ? `${pbar(Math.min(xp, w.threshold), w.threshold, { cont: true, label: 'XP', text: `${num(Math.min(xp, w.threshold))} / ${num(w.threshold)}` })}` : `<small>Получено ${w.gotAt ? fmt(ds(new Date(w.gotAt))) : ''} ✓</small>`}
+        ${w.conditions ? `<label class="inline" style="margin:0"><input type="checkbox" data-act="wish-cond" data-id="${w.id}" ${w.conditionsMet ? 'checked' : ''} ${w.state === 'got' ? 'disabled' : ''}> <small>${esc(w.conditions)}</small></label>` : ''}
+        <span class="sp"></span>
+        ${w.state === 'open' ? `<button class="btn primary" data-act="wish-got" data-id="${w.id}">Получил! 🎉</button>` : ''}
+      </div></div>`; };
+  const cnt = k => S.wishes.filter(w => k === 'all' || w.state === k).length;
+  return `<div class="row"><div><h1>Желания</h1><p class="sub">Открываются, когда общий XP доходит до порога и выполнены условия. У вас ${num(xp)} XP.</p></div><span class="sp"></span><button class="btn primary" data-act="wish-new">+ Желание</button></div>
+  <div class="tabs" style="margin-bottom:16px">${[['all', 'Все'], ['want', 'Хочу'], ['open', 'Открыто'], ['got', 'Получено']].map(([k, v]) => `<button data-act="wish-tab" data-v="${k}" class="${UI.wishTab === k ? 'on' : ''}">${v} · ${cnt(k)}</button>`).join('')}</div>
+  ${ws.length ? `<div class="grid g3">${ws.map(card).join('')}</div>` : '<div class="empty">Здесь пока пусто. Добавьте то, чем хочется себя порадовать.</div>'}`;
+}
+
+function vJournal() {
+  const q = UI.journalQ.toLowerCase();
+  const js = S.journal.filter(j => !q || j.text.toLowerCase().includes(q)).sort((a, b) => b.date.localeCompare(a.date));
+  return `<div class="row"><div><h1>Дневник</h1><p class="sub">Свободные записи о дне. Настроение — по желанию.</p></div><span class="sp"></span><button class="btn primary" data-act="journal-new">+ Запись</button></div>
+  <input data-filter="journalQ" placeholder="Поиск по записям…" value="${esc(UI.journalQ)}" style="max-width:320px;margin-bottom:14px">
+  <div class="card">${js.length ? js.map(j => { const ev = S.events.filter(e => e.date === j.date);
+    return `<div class="entry"><div class="row"><b>${fmt(j.date, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}</b>${j.mood ? `<span style="font-size:20px">${MOODS[j.mood - 1]}</span>` : ''}
+      <span class="sp"></span>${ev.length ? `<small>${ev.length} ${plural(ev.length, 'дело', 'дела', 'дел')} · ${ev.reduce((a, e) => a + e.xp, 0)} XP</small>` : ''}
+      <button class="icon" data-act="journal-edit" data-id="${j.id}">${icon('edit')}</button></div>${j.text ? `<p>${esc(j.text)}</p>` : ''}</div>`; }).join('') : '<div class="empty">Записей пока нет.</div>'}</div>`;
+}
+
+function vStats() {
+  const d = today(), xp = totalXP(), L = levelInfo(xp);
+  const days = [...Array(30)].map((_, i) => addDays(d, i - 29));
+  const vals = days.map(x => S.events.filter(e => e.date === x).reduce((a, e) => a + e.xp, 0));
+  const active30 = vals.filter(Boolean).length;
+  const cats = {}; S.events.forEach(e => { const k = e.category || 'Без категории'; cats[k] = (cats[k] || 0) + 1; });
+  const catArr = Object.entries(cats).sort((a, b) => b[1] - a[1]), cmax = Math.max(1, ...catArr.map(c => c[1]));
+  const weeks = [...Array(12)].map((_, i) => addDays(weekStart(d), (i - 11) * 7));
+  const wvals = weeks.map(w => S.events.filter(e => e.date >= w && e.date <= addDays(w, 6)).length);
+  const hist = S.events.slice().reverse().slice(0, UI.histN);
+  return `<h1>Статистика</h1><p class="sub">Только то, что сделано. Пропущенные дни ничего не отнимают.</p>
+  <div class="stats">
+    <div class="stat gloss"><b>${num(xp)}</b><span>всего XP</span></div>
+    <div class="stat"><b>${L.lvl}</b><span>уровень · ещё ${num(L.need - L.into)} XP</span></div>
+    <div class="stat"><b>${num(S.events.length)}</b><span>дел выполнено</span></div>
+    <div class="stat"><b>${active30}</b><span>активных дней за 30</span></div>
+    <div class="stat"><b>${S.goals.filter(g => g.status === 'done').length}</b><span>целей достигнуто</span></div>
+    <div class="stat"><b>${S.wishes.filter(w => w.state === 'got').length}</b><span>желаний получено</span></div>
+  </div>
+  <div class="card"><h2>XP за 30 дней</h2>${bars(vals, days.map((x, i) => i % 5 === 4 ? fmt(x, { day: 'numeric' }) : ''), days.map((x, i) => `${fmt(x)}: ${vals[i]} XP`))}</div>
+  <div class="grid g2">
+    <div class="card"><h2>Дел по неделям</h2>${bars(wvals, weeks.map((w, i) => i % 3 === 2 ? fmt(w, { day: 'numeric', month: 'numeric' }) : ''), weeks.map((w, i) => `Неделя с ${fmt(w)}: ${wvals[i]}`))}</div>
+    <div class="card"><h2>По категориям</h2>${catArr.length ? catArr.map(([k, v]) => `<div class="catbar"><span>${esc(k)}</span>${progBar(v / cmax * 100)}<small>${v}</small></div>`).join('') : '<small>Появится после первых выполненных задач.</small>'}</div>
+  </div>
+  <div class="card"><h2>История выполнений</h2>
+    ${hist.length ? hist.map(e => `<div class="row hrow"><span>${esc(e.title)}${e.focus ? ' ★' : ''}</span><span class="sp"></span>
+      <small>${new Date(e.at).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</small><span class="chip xp">+${e.xp}</span>
+      <button class="icon" data-act="event-del" data-id="${e.id}" title="Удалить отметку (XP спишется)">${icon('x')}</button></div>`).join('') : '<small>Пока пусто.</small>'}
+    ${S.events.length > UI.histN ? `<button class="btn sm" data-act="hist-more" style="margin-top:10px">Показать ещё</button>` : ''}
+  </div>`;
+}
+
+function vProfile() {
+  const p = S.profile, st = S.settings;
+  return `<h1>Профиль и настройки</h1><p class="sub">Всё хранится только в этом браузере на вашем компьютере.</p>
+  <form data-form="profile">
+  <div class="grid g2">
+    <div class="card"><h2>О себе</h2>
+      <label>Имя<input name="name" value="${esc(p.name)}"></label>
+      <label>Личное описание<textarea name="about" rows="4" placeholder="Кто я, к чему иду, что для меня важно">${esc(p.about)}</textarea></label>
+      <label>Тема<select name="theme">${[['auto', 'Как в системе'], ['light', 'Светлая'], ['dark', 'Тёмная']].map(([k, v]) => `<option value="${k}" ${p.theme === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label>Акцентный цвет</label>
+      <div class="swatches">${ACCENTS.map(c => `<button type="button" data-act="accent" data-v="${c}" class="${p.accent === c ? 'on' : ''}" style="background:${c}"></button>`).join('')}<input type="color" data-act="accent-custom" value="${p.accent}" title="Свой цвет" style="width:34px;height:34px;border:0;background:none;padding:0;cursor:pointer"></div>
+    </div>
+    <div class="card"><h2>Правила XP</h2>
+      <div class="row2">
+        <label>Простая задача<input type="number" min="0" name="xp_easy" value="${st.xp.easy}"></label>
+        <label>Средняя задача<input type="number" min="0" name="xp_medium" value="${st.xp.medium}"></label>
+      </div>
+      <div class="row2">
+        <label>Большая задача<input type="number" min="0" name="xp_hard" value="${st.xp.hard}"></label>
+        <label>Бонус за ★ главную<input type="number" min="0" name="focusBonus" value="${st.focusBonus}"></label>
+      </div>
+      <div class="row2">
+        <label>Сколько главных задач в день<input type="number" min="1" max="10" name="maxFocus" value="${st.maxFocus}"></label>
+        <label>За один шаг задачи<input type="number" min="0" name="subXP" value="${st.subXP}"></label>
+      </div>
+      <label class="inline"><input type="checkbox" name="holidays" ${st.holidays ? 'checked' : ''}> Показывать праздники России в календаре</label>
+      <small>Новые значения применяются к будущим выполнениям. Уже начисленный XP не меняется.</small>
+    </div>
+  </div>
+  <button class="btn primary" style="margin-bottom:16px">Сохранить</button>
+  </form>
+  <div class="grid g2">
+    <div class="card"><h2>Категории</h2>
+      <div class="cats">${S.categories.map((c, i) => `<span class="catpill">${esc(c)}<button type="button" class="catx" data-act="cat-del" data-v="${i}" title="Удалить категорию «${esc(c)}»">${icon('x')}</button></span>`).join('') || '<small>Категорий нет</small>'}</div>
+      <form class="quick" data-form="cat"><input name="name" placeholder="Новая категория"><button class="btn">Добавить</button></form>
+    </div>
+    <div class="card"><h2>Данные</h2>
+      <p class="muted" style="margin-top:0">Последняя копия: ${S.meta.lastBackup ? fmt(S.meta.lastBackup.slice(0, 10), { day: 'numeric', month: 'long', year: 'numeric' }) : 'ещё не было'}. Копия — это JSON-файл, его можно перенести на другой компьютер или в другой браузер.</p>
+      <div class="row"><button class="btn" data-act="export">⬇ Экспорт копии</button><button class="btn" data-act="import">⬆ Импорт</button><span class="sp"></span><button class="btn danger" data-act="reset">Стереть всё</button></div>
+    </div>
+  </div>`;
+}
+
+
+/* ---------- календарь ---------- */
+const MONTHS = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+const MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const RU_HOLIDAYS = [['01-01', 'Новый год'], ['01-02', 'Новогодние каникулы'], ['01-03', 'Новогодние каникулы'], ['01-04', 'Новогодние каникулы'], ['01-05', 'Новогодние каникулы'],
+  ['01-06', 'Новогодние каникулы'], ['01-07', 'Рождество'], ['01-08', 'Новогодние каникулы'], ['02-23', 'День защитника Отечества'], ['03-08', 'Международный женский день'],
+  ['05-01', 'Праздник Весны и Труда'], ['05-09', 'День Победы'], ['06-12', 'День России'], ['11-04', 'День народного единства'], ['12-31', 'Новогодняя ночь']];
+function calItems(from, to) {
+  const m = {}, add = (d, it) => { if (d && d >= from && d <= to) (m[d] = m[d] || []).push(it); };
+  S.tasks.forEach(t => {
+    if (t.status === 'todo' && t.date) {
+      if (!isProject(t)) { const e = endOf(t); let d = t.date < from ? from : t.date, g = 0;
+        if (e === t.date) add(t.date, { k: 'task', t });
+        else while (d <= e && d <= to && g++ < 400) { add(d, { k: 'task', t, part: d === t.date ? 's' : d === e ? 'e' : 'm' }); d = addDays(d, 1); } }
+      if (t.repeat !== 'none' && !(UI.calMode === 'month' && from !== to && ['daily', 'weekdays'].includes(t.repeat))) { let d = t.date, g = 0; while (g++ < 400) { d = nextDate({ ...t, date: d }, d); if (d > to) break; add(d, { k: 'rep', t }); } }
+    }
+    if (t.status === 'todo' && t.due && t.due !== t.date) add(t.due, { k: 'due', t });
+    if (t.status === 'todo') (t.subtasks || []).forEach(s => { if (s.date && !s.done) add(s.date, { k: 'sub', t, s }); });
+  });
+  const units = {};
+  S.events.forEach(e => {
+    if (!e.unit) return add(e.date, { k: 'done', e });
+    const key = e.date + e.taskId;
+    if (units[key]) { units[key].e.xp += e.xp; units[key].n++; units[key].e.title = `${units[key].base} · ×${units[key].n}`; return; }
+    const t = S.tasks.find(x => x.id === e.taskId), base = t ? t.title : e.title.split(' · ')[0];
+    units[key] = { k: 'done', n: 1, base, e: { ...e, title: `${base} · ×1` } }; add(e.date, units[key]);
+  });
+  if (S.settings.holidays) for (let y = +from.slice(0, 4); y <= +to.slice(0, 4); y++) RU_HOLIDAYS.forEach(([md, n]) => add(`${y}-${md}`, { k: 'hol', n }));
+  const ord = { hol: 0, task: 1, sub: 2, due: 3, rep: 4, done: 5 };
+  Object.values(m).forEach(a => a.sort((x, y) => ord[x.k] - ord[y.k] || ((y.t?.focus ? 1 : 0) - (x.t?.focus ? 1 : 0))));
+  return m;
+}
+function evPill(it) {
+  const d = today();
+  switch (it.k) {
+    case 'hol': return `<div class="ev hol" title="${esc(it.n)}">${esc(it.n)}</div>`;
+    case 'task': return `<div class="ev tk ${it.t.focus === d ? 'focus' : ''} ${it.part ? 'span span-' + it.part : ''}" draggable="true" data-drag="t:${it.t.id}" data-act="edit-task" data-id="${it.t.id}" title="${esc(it.t.title)}">${it.t.focus === d ? '★ ' : ''}${esc(it.t.title)}${it.t.subtasks?.length ? ` <span class="evn">${subProgress(it.t).done}/${it.t.subtasks.length}</span>` : it.t.target ? ` <span class="evn">${it.t.count || 0}/${it.t.target}</span>` : ''}</div>`;
+    case 'sub': return `<div class="ev sub" draggable="true" data-drag="s:${it.t.id}:${it.s.id}" data-act="edit-task" data-id="${it.t.id}" title="${esc(it.t.title)} → ${esc(it.s.title)}">${it.s.focus === d ? '★ ' : ''}↳ ${esc(it.s.title)}</div>`;
+    case 'rep': return `<div class="ev rep" data-act="edit-task" data-id="${it.t.id}" title="Повтор: ${esc(it.t.title)}">↻ ${esc(it.t.title)}</div>`;
+    case 'due': return `<div class="ev due" draggable="true" data-drag="d:${it.t.id}" data-act="edit-task" data-id="${it.t.id}" title="Дедлайн: ${esc(it.t.title)}">⚑ ${esc(it.t.title)}</div>`;
+    case 'done': return `<div class="ev done" title="Выполнено: ${esc(it.e.title)} (+${it.e.xp} XP)">✓ ${esc(it.e.title)}</div>`;
+  }
+}
+function vCalendar() {
+  const d = today(), month = UI.calMode === 'month';
+  let from, to, title;
+  if (month) {
+    const first = UI.calMonth, f = parse(first), last = ds(new Date(f.getFullYear(), f.getMonth() + 1, 0));
+    from = weekStart(first); to = addDays(weekStart(last), 6);
+    title = `${MONTHS[f.getMonth()]} <span class="muted">${f.getFullYear()}</span>`;
+  } else {
+    from = UI.calWeek; to = addDays(from, 6);
+    const a = parse(from), b = parse(to);
+    title = a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.getDate()} ${MONTHS_GEN[a.getMonth()]} <span class="muted">${b.getFullYear()}</span>`
+      : `${a.getDate()} ${MONTHS_GEN[a.getMonth()].slice(0, 3)} – ${b.getDate()} ${MONTHS_GEN[b.getMonth()].slice(0, 3)} <span class="muted">${b.getFullYear()}</span>`;
+  }
+  const items = calItems(from, to), n = diffDays(from, to) + 1, cm = parse(UI.calMonth).getMonth();
+  const moods = Object.fromEntries(S.journal.filter(j => j.mood).map(j => [j.date, j.mood]));
+  const cells = [...Array(n)].map((_, i) => {
+    const day = addDays(from, i), p = parse(day), its = items[day] || [];
+    const other = month && p.getMonth() !== cm, max = month ? 3 : 99;
+    const label = p.getDate();
+    return `<div class="cday ${other ? 'other' : ''} ${day === d ? 'today' : ''} ${day === UI.calDay ? 'sel' : ''} ${p.getDay() % 6 === 0 ? 'wkend' : ''}" data-act="cal-day" data-d="${day}" data-drop="${day}">
+      <div class="cnum">${moods[day] ? `<i class="cm">${MOODS[moods[day] - 1]}</i>` : '<i></i>'}<span>${label}</span></div>
+      <div class="evs">${its.slice(0, max).map(evPill).join('')}${its.length > max ? `<div class="more">ещё ${its.length - max}</div>` : ''}</div></div>`;
+  }).join('');
+  return `<div class="calhead"><h1>${title}</h1><span class="sp"></span>
+    <div class="tabs">${[['month', 'Месяц'], ['week', 'Неделя']].map(([k, v]) => `<button data-act="cal-mode" data-v="${k}" class="${UI.calMode === k ? 'on' : ''}">${v}</button>`).join('')}</div>
+    <button class="btn" data-act="cal-today">Сегодня</button>
+    <button class="icon nav" data-act="cal-nav" data-v="-1" title="Назад">${icon('left')}</button><button class="icon nav" data-act="cal-nav" data-v="1" title="Вперёд">${icon('right')}</button></div>
+  <div class="calwrap">
+    <div class="cal ${month ? '' : 'week'}">
+      <div class="dow">${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map((x, i) => `<span>${x}</span>`).join('')}</div>
+      <div class="cgrid">${cells}</div>
+      <div class="legend"><span><i class="ev tk"></i>задача</span><span><i class="ev tk span"></i>промежуток</span><span><i class="ev sub"></i>шаг</span><span><i class="ev rep"></i>повтор${UI.calMode === 'month' ? ' (ежедневные — в виде «Неделя»)' : ''}</span><span><i class="ev due"></i>дедлайн</span><span><i class="ev done"></i>сделано</span><span class="sp"></span><small>Перетаскивайте задачи между днями</small></div>
+    </div>
+    ${dayPanel(UI.calDay)}
+  </div>`;
+}
+function dayPanel(day) {
+  const d = today(), its = calItems(day, day)[day] || [], p = parse(day);
+  const tasks = its.filter(i => i.k === 'task').map(i => i.t), subs = its.filter(i => i.k === 'sub'), reps = its.filter(i => i.k === 'rep'),
+    dues = its.filter(i => i.k === 'due'), done = its.filter(i => i.k === 'done'), hol = its.filter(i => i.k === 'hol');
+  const j = S.journal.find(x => x.date === day);
+  const inbox = S.tasks.filter(t => t.status === 'todo' && !t.date && !isProject(t)).slice(0, 12);
+  return `<aside class="card daypanel">
+    <small>${new Intl.DateTimeFormat('ru-RU', { weekday: 'long' }).format(p)}${day === d ? ' · сегодня' : ''}</small>
+    <h2 style="font-size:24px;letter-spacing:-.02em;margin:2px 0 10px">${p.getDate()} ${MONTHS_GEN[p.getMonth()]}</h2>
+    ${hol.map(x => `<div class="banner lav" style="padding:8px 14px;margin-bottom:10px">${esc(x.n)}</div>`).join('')}
+    ${tasks.map(t => taskRow(t, { focusBtn: day === d })).join('')}
+    ${subs.map(x => subRow(x.t, x.s)).join('')}
+    ${dues.map(x => `<div class="ev due big" data-act="edit-task" data-id="${x.t.id}">⚑ Дедлайн: ${esc(x.t.title)}</div>`).join('')}
+    ${reps.map(x => `<div class="ev rep big" data-act="edit-task" data-id="${x.t.id}">↻ ${esc(x.t.title)} <small>повтор</small></div>`).join('')}
+    ${!tasks.length && !subs.length && !dues.length && !reps.length ? '<div class="empty">На этот день ничего не запланировано.</div>' : ''}
+    <form class="quick" data-form="calAdd" data-d="${day}" style="margin-top:12px"><input name="title" placeholder="Задача на этот день" autocomplete="off"><button class="add" title="Добавить">${icon('plus')}</button></form>
+    ${done.length ? `<div class="grp">Сделано · ${done.reduce((a, x) => a + x.e.xp, 0)} XP</div>${done.map(x => `<div class="row" style="padding:3px 2px;font-size:14px"><span>✓ ${esc(x.e.title)}</span><span class="sp"></span><small>+${x.e.xp}</small></div>`).join('')}` : ''}
+    <div class="grp">Запись дня</div>
+    ${j ? `<div class="entry" data-act="journal-edit" data-id="${j.id}" style="cursor:pointer">${j.mood ? MOODS[j.mood - 1] + ' ' : ''}<span class="muted">${esc((j.text || '').slice(0, 160)) || 'без текста'}${(j.text || '').length > 160 ? '…' : ''}</span></div>`
+      : `<button class="btn sm" data-act="journal-new" data-d="${day}">+ Написать о дне</button>`}
+    ${inbox.length ? `<div class="grp">Без даты — перетащите на день</div><div class="inboxpills">${inbox.map(t => `<div class="ev tk" draggable="true" data-drag="t:${t.id}" data-act="edit-task" data-id="${t.id}">${esc(t.title)}</div>`).join('')}</div>` : ''}
+  </aside>`;
+}
+
+/* ---------- рендер ---------- */
+const VIEWS = { today: ['Сегодня', '', vToday], calendar: ['Календарь', '', vCalendar], tasks: ['Задачи', '', vTasks], inbox: ['Без даты', '', vInbox], week: ['Обзор недели', '', vWeek],
+  goals: ['Цели', '', vGoals], wishes: ['Желания', '', vWishes], journal: ['Дневник', '', vJournal], stats: ['Статистика', '', vStats], profile: ['Профиль', '', vProfile] };
+let view = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'today';
+
+function applyTheme() {
+  const t = S.profile.theme === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : S.profile.theme;
+  document.documentElement.dataset.theme = t;
+  document.documentElement.style.setProperty('--tint', S.profile.accent || '#bfe3dc');
+}
+function render() {
+  checkWishes(true); applyTheme();
+  const d = today();
+  const counts = { today: S.tasks.filter(t => t.status === 'todo' && onDay(t, d)).length + datedSubs(x => x <= d).length, inbox: S.tasks.filter(t => t.status === 'todo' && !t.date && !isProject(t)).length,
+    wishes: S.wishes.filter(w => w.state === 'open').length || '' };
+  document.getElementById('nav').innerHTML = Object.entries(VIEWS).map(([k, [n, ic]]) =>
+    `<a href="#${k}" class="${view === k ? 'on' : ''}">${icon(k)}<span>${n}</span>${counts[k] ? `<span class="n">${counts[k]}</span>` : ''}</a>`).join('');
+  const xp = totalXP(), L = levelInfo(xp);
+  document.getElementById('sideXp').className = 'xpcard gloss';
+  document.getElementById('sideXp').innerHTML = `<div class="top"><span class="dot"></span>УРОВЕНЬ ${L.lvl}<span class="val">${num(xp)}</span></div>
+    <div class="dots"><span>••••</span><span>••••</span><span>XP</span></div>
+    ${progBar(L.into / L.need * 100)}<div class="row"><small>${S.profile.name ? esc(S.profile.name).toUpperCase() : 'МОЙ ПУТЬ'}</small><span class="sp"></span><small>ещё ${num(L.need - L.into)}</small></div>`;
+  const active = document.activeElement?.dataset?.filter, pos = document.activeElement?.selectionStart;
+  document.getElementById('main').innerHTML = VIEWS[view][2]();
+  if (active) { const el = document.querySelector(`[data-filter="${active}"]`); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch {} } }
+}
+
+/* ---------- действия ---------- */
+function exportData() {
+  S.meta.lastBackup = new Date().toISOString(); save();
+  const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `moy-put-backup-${today()}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Копия сохранена в «Загрузки»'); render();
+}
+function upsertJournalToday(patch) {
+  const d = today(); let j = S.journal.find(x => x.date === d);
+  if (!j) { j = { id: uid(), date: d, text: '', mood: null }; S.journal.push(j); }
+  Object.assign(j, patch);
+  if (!j.text.trim() && !j.mood) S.journal = S.journal.filter(x => x !== j);
+  save();
+}
+const ACT = {
+  expand: id => { UI.open.has(id) ? UI.open.delete(id) : UI.open.add(id); render();
+    if (UI.open.has(id)) document.querySelector(`[data-form=sub][data-id="${id}"] input`)?.focus(); },
+  sub: (id, el) => toggleSub(id, el.dataset.sub),
+  'cal-day': (_, el) => { UI.calDay = el.dataset.d; render(); },
+  'cal-mode': (_, el) => { UI.calMode = el.dataset.v;
+    if (UI.calMode === 'week') UI.calWeek = weekStart(UI.calDay); else UI.calMonth = UI.calDay.slice(0, 8) + '01'; render(); },
+  'cal-today': () => { UI.calDay = today(); UI.calMonth = today().slice(0, 8) + '01'; UI.calWeek = weekStart(today()); render(); },
+  'cal-nav': (_, el) => { const v = +el.dataset.v;
+    if (UI.calMode === 'month') UI.calMonth = addMonths(UI.calMonth, v); else UI.calWeek = addDays(UI.calWeek, 7 * v); render(); },
+  toggle: id => { const t = S.tasks.find(x => x.id === id); t && (t.status === 'done' ? uncompleteTask(id) : completeTask(id)); },
+  'edit-task': id => taskModal(id),
+  'new-task': (_, el) => taskModal(null, el.dataset.goal ? { goalId: el.dataset.goal } : {}),
+  focus: id => { const t = S.tasks.find(x => x.id === id), d = today();
+    if (t.focus === d) t.focus = null;
+    else { const n = focusCount(d);
+      if (n >= S.settings.maxFocus) { toast(`Главных уже ${n}. Лучше снять одну — остальное подождёт.`); return; }
+      t.focus = d; if (!t.date || t.date > d) { t.date = d; if (t.dateEnd && t.dateEnd <= d) t.dateEnd = null; } }
+    save(); render(); },
+  'focus-sub': (id, el) => { const t = S.tasks.find(x => x.id === id), s = t?.subtasks?.find(x => x.id === el.dataset.sub), d = today(); if (!s) return;
+    if (s.focus === d) s.focus = null;
+    else { const n = focusCount(d);
+      if (n >= S.settings.maxFocus) { toast(`Главных уже ${n}. Лучше снять одну — остальное подождёт.`); return; }
+      s.focus = d; if (!s.date || s.date > d) s.date = d; }
+    save(); render(); },
+  plan: (id, el) => { const t = S.tasks.find(x => x.id === id); t.date = el.dataset.to || null; t.dateEnd = null; if (!t.date) { t.focus = null; if (t.repeat !== 'none') t.repeat = 'none'; }
+    save(); toast(t.date ? `Перенесено на ${relDate(t.date)}` : 'Перенесено в «Без даты»'); render(); },
+  'task-tab': (_, el) => { UI.taskTab = el.dataset.v; render(); },
+  week: (_, el) => { const v = +el.dataset.v; UI.weekOff = v === 0 ? 0 : UI.weekOff + v; render(); },
+  'goal-new': () => goalModal(), 'goal-edit': id => goalModal(id),
+  'goal-done': id => { const g = S.goals.find(x => x.id === id); g.status = 'done'; g.doneAt = new Date().toISOString(); save(); toast(`🏆 Цель достигнута: ${g.title}`, 'xp'); render(); },
+  'wish-new': () => wishModal(), 'wish-edit': id => wishModal(id),
+  'wish-tab': (_, el) => { UI.wishTab = el.dataset.v; render(); },
+  'wish-cond': id => { const w = S.wishes.find(x => x.id === id); w.conditionsMet = !w.conditionsMet; checkWishes(); render(); },
+  'wish-got': id => { const w = S.wishes.find(x => x.id === id); w.state = 'got'; w.gotAt = new Date().toISOString(); save(); toast(`🎉 ${w.title} — заслужено!`, 'xp'); render(); },
+  'journal-new': (_, el) => journalModal(null, el.dataset.d), 'journal-edit': id => journalModal(id),
+  mood: (_, el) => { const d = today(), cur = S.journal.find(x => x.date === d), v = +el.dataset.v;
+    upsertJournalToday({ text: document.getElementById('jt')?.value ?? cur?.text ?? '', mood: cur?.mood === v ? null : v }); render(); },
+  'event-del': id => { if (!confirm('Удалить эту отметку? XP за неё спишется, задача не изменится.')) return; S.events = S.events.filter(e => e.id !== id); save(); render(); },
+  'hist-more': () => { UI.histN += 100; render(); },
+  accent: (_, el) => { S.profile.accent = el.dataset.v; save(); render(); },
+  'cat-del': (_, el) => { const c = S.categories[+el.dataset.v]; if (!confirm(`Удалить категорию «${c}»? У задач она останется в описании, но пропадёт из списка.`)) return;
+    S.categories.splice(+el.dataset.v, 1); save(); toast(`Категория «${c}» удалена`); render(); },
+  inc: id => incCount(id, 1), dec: id => incCount(id, -1),
+  export: exportData,
+  import: () => document.getElementById('importFile').click(),
+  reset: () => { if (!confirm('Стереть все данные? Это нельзя отменить. Сначала лучше сделать экспорт.')) return;
+    if (!confirm('Точно стереть всё?')) return; S = defaults(); save(); toast('Всё стёрто'); location.hash = 'today'; render(); }
+};
+const FORM = {
+  sub: (fd, f) => { const title = fd.get('title').trim(); if (!title) { const i = f.querySelector('input'); i.focus(); i.classList.remove('nudge'); void i.offsetWidth; i.classList.add('nudge'); return; } const t = S.tasks.find(x => x.id === f.dataset.id); if (!t) return;
+    (t.subtasks = t.subtasks || []).push({ id: uid(), title, done: false, date: fd.get('date') || null });
+    save(); render(); document.querySelector(`[data-form=sub][data-id="${t.id}"] input`)?.focus(); },
+  calAdd: (fd, f) => { const title = fd.get('title').trim(); if (!title) return taskModal(null, { date: f.dataset.d });
+    S.tasks.push({ id: uid(), title, desc: '', category: '', date: f.dataset.d, due: null, repeat: 'none', difficulty: 'medium', xp: null, goalId: null, status: 'todo', focus: null, subtasks: [], createdAt: new Date().toISOString() });
+    save(); render(); document.querySelector('[data-form=calAdd] input')?.focus(); },
+  quick: (fd, f) => { const title = fd.get('title').trim(); if (!title) return taskModal(null, { difficulty: fd.get('difficulty') });
+    S.tasks.push({ id: uid(), title, desc: '', category: '', date: today(), due: null, repeat: 'none', difficulty: fd.get('difficulty'), xp: null, goalId: null, status: 'todo', focus: null, createdAt: new Date().toISOString() });
+    save(); render(); document.querySelector('[data-form=quick] input')?.focus(); },
+  inbox: fd => { const title = fd.get('title').trim(); if (!title) return taskModal(null, { date: null, category: fd.get('category') });
+    S.tasks.push({ id: uid(), title, desc: '', category: fd.get('category'), date: null, due: null, repeat: 'none', difficulty: 'medium', xp: null, goalId: null, status: 'todo', focus: null, createdAt: new Date().toISOString() });
+    save(); render(); document.querySelector('[data-form=inbox] input')?.focus(); },
+  jtoday: fd => { upsertJournalToday({ text: fd.get('text') }); toast('Запись сохранена'); },
+  review: (fd, f) => { const ws = f.dataset.ws; let r = S.reviews.find(x => x.weekStart === ws);
+    if (!r) { r = { id: uid(), weekStart: ws, createdAt: new Date().toISOString() }; S.reviews.push(r); }
+    Object.assign(r, { wins: fd.get('wins'), carry: fd.get('carry'), nextFocus: fd.get('nextFocus').trim(), updatedAt: new Date().toISOString() });
+    save(); toast('Обзор сохранён'); render(); },
+  profile: fd => { const v = Object.fromEntries(fd);
+    Object.assign(S.profile, { name: v.name.trim(), about: v.about, theme: v.theme });
+    S.settings.xp = { easy: +v.xp_easy || 0, medium: +v.xp_medium || 0, hard: +v.xp_hard || 0 };
+    S.settings.focusBonus = +v.focusBonus || 0; S.settings.maxFocus = Math.max(1, +v.maxFocus || 3);
+    S.settings.subXP = +v.subXP || 0; S.settings.holidays = !!v.holidays;
+    save(); toast('Настройки сохранены'); render(); },
+  cat: fd => { const n = fd.get('name').trim(); if (n && !S.categories.includes(n)) { S.categories.push(n); save(); render(); } }
+};
+
+document.addEventListener('click', e => {
+  if (e.target.closest('dialog')) return;
+  const el = e.target.closest('[data-act]'); if (!el || el.dataset.act === 'accent-custom') return;
+  if (el.tagName === 'INPUT' && el.type === 'checkbox') { /* чекбокс сам переключится — состояние читаем из данных */ }
+  ACT[el.dataset.act]?.(el.dataset.id, el, e);
+});
+document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); FORM[f.dataset.form]?.(new FormData(f), f); });
+document.addEventListener('input', e => { const k = e.target.dataset?.filter; if (k) { UI[k] = e.target.value; render(); } });
+document.addEventListener('change', e => {
+  const k = e.target.dataset?.filter; if (k && e.target.tagName === 'SELECT') { UI[k] = e.target.value; render(); }
+  if (e.target.dataset?.act === 'accent-custom') { S.profile.accent = e.target.value; save(); render(); }
+});
+document.addEventListener('focusout', e => { if (e.target.id === 'jt') upsertJournalToday({ text: e.target.value }); });
+document.getElementById('importFile').onchange = async e => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  try { const d = JSON.parse(await file.text()); if (!d || !Array.isArray(d.tasks)) throw new Error('format');
+    if (!confirm(`Заменить текущие данные содержимым файла «${file.name}»? (${d.tasks.length} задач, ${(d.events || []).length} выполнений)`)) return;
+    S = normalize(d); save(); toast('Данные загружены'); render();
+  } catch { toast('Этот файл не похож на копию «Моего пути»', 'err'); }
+};
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VIEWS[h]) { view = h; render(); window.scrollTo(0, 0); } });
+window.addEventListener('storage', e => { if (e.key === KEY) { S = load(); render(); } });
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+let lastDay = today();
+setInterval(() => { if (today() !== lastDay) { lastDay = today(); render(); } }, 60000);
+/* перетаскивание в календаре */
+document.addEventListener('dragstart', e => { const el = e.target.closest?.('[data-drag]'); if (!el) return;
+  e.dataTransfer.setData('text/plain', el.dataset.drag); e.dataTransfer.effectAllowed = 'move'; el.classList.add('dragging'); });
+document.addEventListener('dragover', e => { const c = e.target.closest?.('[data-drop]'); if (!c) return; e.preventDefault();
+  document.querySelectorAll('.dropover').forEach(x => x !== c && x.classList.remove('dropover')); c.classList.add('dropover'); });
+document.addEventListener('dragend', () => document.querySelectorAll('.dropover,.dragging').forEach(x => x.classList.remove('dropover', 'dragging')));
+document.addEventListener('drop', e => { const c = e.target.closest?.('[data-drop]'); if (!c) return; e.preventDefault();
+  const [k, a, b] = e.dataTransfer.getData('text/plain').split(':'), day = c.dataset.drop, t = S.tasks.find(x => x.id === a); if (!t) return;
+  if (k === 't') { if (t.dateEnd && t.date) t.dateEnd = addDays(t.dateEnd, diffDays(t.date, day)); t.date = day; if (t.focus && t.focus !== day) t.focus = null; toast(`«${t.title}» → ${relDate(day)}`); }
+  if (k === 'd') { t.due = day; toast(`Дедлайн «${t.title}» → ${relDate(day)}`); }
+  if (k === 's') { const s = t.subtasks?.find(x => x.id === b); if (s) { s.date = day; toast(`Шаг «${s.title}» → ${relDate(day)}`); } }
+  UI.calDay = day; save(); render(); });
+render();
+</script>
+</body>
+</html>

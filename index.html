@@ -865,7 +865,7 @@ function taskModal(id, preset = {}) {
       repeat: v.repeat, difficulty: v.difficulty, xp: v.xp === '' ? null : Number(v.xp), goalId: v.goalId || null,
       target: +v.target > 1 ? +v.target : null, count: Math.min(t.count || 0, Math.max(0, (+v.target || 1) - 1)),
       subtasks: steps.filter(s => s.title.trim()).map(s => ({ ...s, title: s.title.trim(), date: s.date || null })) };
-    if (v.moveTo) { data.date = v.moveTo; data.dateEnd = null; }
+    if (v.moveTo) { data.date = v.moveTo; data.dateEnd = null; if (t.focus && t.focus !== v.moveTo) data.focus = null; }
     if (!data.title) return false;
     if (data.repeat !== 'none' && !data.date) { data.date = today(); toast('Для повторяющейся задачи поставил дату — сегодня'); }
     if (id) Object.assign(t, data);
@@ -1563,7 +1563,7 @@ async function importData(raw, source) {
   try { const d = JSON.parse(raw);
     if (!d || !Array.isArray(d.tasks) || !Array.isArray(d.wishes) || !Array.isArray(d.events)) throw new Error('format');
     if (!await askConfirm(`Заменить текущие данные содержимым ${source}? (${d.tasks.length} задач, ${d.events.length} выполнений)`)) return;
-    S = normalize(d); imageCache = {}; save(); toast('Данные загружены'); render();
+    S = normalize(d); save(); toast('Данные загружены'); render();
   } catch { toast('Это не похоже на копию «Моего пути»', 'err'); }
 }
 document.getElementById('importFile').onchange = async e => {

@@ -1061,8 +1061,13 @@ function tgCall(area, method, ...args) {
     error ? reject(new Error(String(error))) : resolve(value)));
 }
 function chunksOf(value, max = 3900) {
-  const chunks = []; let chunk = '';
-  for (const char of value) { if (chunk.length + char.length > max) { chunks.push(chunk); chunk = ''; } chunk += char; }
+  const chunks = []; let chunk = '', bytes = 0;
+  for (const char of value) {
+    const code = char.codePointAt(0);
+    const size = code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0x10000 ? 3 : 4;
+    if (bytes + size > max) { chunks.push(chunk); chunk = ''; bytes = 0; }
+    chunk += char; bytes += size;
+  }
   if (chunk || !chunks.length) chunks.push(chunk);
   return chunks;
 }

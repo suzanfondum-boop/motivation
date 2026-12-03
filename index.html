@@ -1078,6 +1078,16 @@ function normalizeCloud(d) {
   state.events.forEach(e => { e.title = undot(e.title); });
   return state;
 }
+function hasUserData(data) {
+  return ['tasks', 'goals', 'wishes', 'journal', 'events', 'reviews'].some(key => data?.[key]?.length)
+    || !!data?.profile?.name || !!data?.profile?.about;
+}
+function wouldDiscardData(cloud, local) {
+  return cloud && !hasUserData(cloud.data) && hasUserData(local);
+}
+function warnEmptyCloud() {
+  syncStatus('Пустая копия в облаке · записи сохранены на устройстве', true);
+}
 function readCache() {
   try { const raw = localStorage.getItem(CACHE_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; }
 }
@@ -1191,6 +1201,7 @@ async function reconnectCloud() {
       return;
     }
     if (!dirty && cloud && cloud.updatedAt >= dataStamp) {
+      if (wouldDiscardData(cloud, S)) { warnEmptyCloud(); return; }
       S = cloud.data; dataStamp = cloud.updatedAt; await loadImages(S);
       lastSerialized = JSON.stringify(S); writeCache(S, dataStamp); render();
     } else if (dirty || initialCacheStamp > (cloud?.updatedAt || 0)) {
@@ -1206,6 +1217,7 @@ async function refreshCloud() {
   if (!IN_TG || !cloudReady || dirty || saving || reading) return;
   reading = true;
   try { const cloud = await readCloud(); if (cloud && cloud.updatedAt > dataStamp) {
+    if (wouldDiscardData(cloud, S)) { warnEmptyCloud(); return; }
     S = cloud.data; dataStamp = cloud.updatedAt; await loadImages(S); lastSerialized = JSON.stringify(S);
     writeCache(S, dataStamp); render(); syncStatus('Сохранено');
   } clearSyncRetry(); }
@@ -1234,9 +1246,12 @@ async function boot() {
   if (cached?.data) { S = normalizeCloud(cached.data); dataStamp = Number(cached.updatedAt) || 0; initialCacheStamp = dataStamp; }
   if (TG.isVersionAtLeast?.('6.9') && TG.CloudStorage) {
     try { const cloud = await readCloud(); cloudReady = true;
-      if (cloud && cloud.updatedAt >= dataStamp) { S = cloud.data; dataStamp = cloud.updatedAt; writeCache(S, dataStamp); }
+      if (cloud && cloud.updatedAt >= dataStamp) {
+        if (wouldDiscardData(cloud, S)) warnEmptyCloud();
+        else { S = cloud.data; dataStamp = cloud.updatedAt; writeCache(S, dataStamp); }
+      }
       else if (cached?.data) dirty = true;
-      syncStatus(dirty ? 'Сохраняю…' : 'Сохранено');
+      if (!wouldDiscardData(cloud, S)) syncStatus(dirty ? 'Сохраняю…' : 'Сохранено');
     } catch (e) { console.error(e); syncStatus('Облако недоступно · повторяю', true, String(e.message || e)); retrySync(); }
   } else syncStatus('Облако недоступно · данные на устройстве', true);
   await loadImages(S); lastSerialized = JSON.stringify(S); render();

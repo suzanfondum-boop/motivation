@@ -964,6 +964,96 @@ button.back{border:0;background:none;cursor:pointer;font:inherit}
 .ymood i{display:block;width:100%;max-width:36px;height:var(--h);min-height:6px;background:var(--ink);border-radius:10px}
 .ymood svg.mood{width:22px;height:22px;stroke-width:1.6}
 .ymood small{font-size:11px}
+
+/* ===================== ЧЕЛЛЕНДЖИ ===================== */
+.chip.on{background:var(--tint);color:#111}
+.gloss .chip.on{background:var(--tint);color:#111}
+.chlist{display:flex;flex-direction:column;gap:14px}
+.chcard{margin:0;cursor:pointer;padding:20px;display:flex;flex-direction:column;gap:14px;transition:transform .15s ease,box-shadow .2s}
+.chcard:active{transform:scale(.985)}
+.chcard:not(.gloss):hover{box-shadow:0 0 0 2px var(--tint),var(--shadow)}
+.chcard.failed{opacity:.8}
+.ch-title{font-size:24px;letter-spacing:-.025em;line-height:1.15}
+.gloss .ch-title{color:#fff}
+.chstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chstats>div{background:var(--field);border-radius:16px;padding:10px 12px}
+.gloss .chstats>div{background:rgba(255,255,255,.08)}
+.chstats b{display:block;font-size:24px;letter-spacing:-.03em;line-height:1.1}
+.chstats b span{font-size:14px;color:var(--muted);font-weight:600}
+.gloss .chstats b{color:#fff}
+.chstats small{font-size:11.5px;line-height:1.2;display:block;margin-top:2px}
+.chcard .pbar{background:var(--field)}
+.gloss.chcard .pbar{background:rgba(255,255,255,.12)}
+.gloss.chcard .pbar>i{background:var(--tint)}
+.gloss.chcard .pbar>span{mix-blend-mode:normal;color:#111}
+.chdots{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.chdots i{width:10px;height:10px;border-radius:3px;background:color-mix(in srgb,var(--text) 12%,transparent)}
+.gloss .chdots i{background:rgba(255,255,255,.14)}
+.chdots i.ok{background:var(--tint)!important}
+.chdots i.miss{background:var(--danger)!important}
+.chdots i.now{box-shadow:0 0 0 1.5px currentColor;background:transparent!important}
+.chdots small{font-size:11px;margin-left:4px}
+.chhero{padding:22px}
+.chhero small{display:block}
+.chtask{display:block;color:#fff;font-size:22px;letter-spacing:-.02em;line-height:1.25;margin:6px 0 14px}
+.chbtn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:99px;border:0;background:var(--tint);color:#111;font-weight:700;font-size:15px;cursor:pointer;transition:transform .14s,background .2s}
+.chbtn:active{transform:scale(.95)}
+.chbtn.on{background:rgba(255,255,255,.14);color:#fff}
+.chbtn svg.i{width:18px;height:18px;stroke-width:2.6}
+.chcal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.chmonth>b{display:block;font-size:14px;margin-bottom:8px}
+.chgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.chgrid span{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;font-size:12px;font-weight:600}
+.chgrid span.h{aspect-ratio:auto;color:var(--muted);font-size:11px;padding-bottom:2px}
+.chgrid span.off{color:color-mix(in srgb,var(--muted) 60%,transparent)}
+.chgrid span.todo{background:var(--field)}
+.chgrid span.ok{background:var(--ink);color:var(--on-ink)}
+.chgrid span.miss{background:color-mix(in srgb,var(--danger) 18%,var(--card));color:var(--danger)}
+.chgrid span.now{background:var(--field);box-shadow:inset 0 0 0 2px var(--ink)}
+.lg{display:inline-block;width:14px;height:14px;border-radius:5px}
+.lg.ok{background:var(--ink)}.lg.miss{background:color-mix(in srgb,var(--danger) 30%,var(--card))}.lg.todo{background:var(--field)}.lg.off{box-shadow:inset 0 0 0 1px var(--line)}
+.chsum{background:var(--field);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:4px}
+.chtoday .chrow{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;background:var(--field);border-radius:var(--rs);margin-bottom:8px;transition:opacity .25s}
+.chtoday .chrow:last-child{margin-bottom:0}
+.chtoday .chrow .tbody small{display:block;font-size:12.5px;margin-top:2px}
+.chtoday .chrow.on .ttitle{color:var(--muted);text-decoration:line-through}
+.chtoday .check.ckd{background:var(--ink);border-color:var(--ink);animation:checkPop .32s var(--spring)}
+.chtoday h2 .fic svg.i{fill:none;stroke:#111}
+@media (max-width:820px){.ch-title{font-size:21px}.chstats b{font-size:21px}.chcal{grid-template-columns:1fr}}
+.chprog{display:flex;align-items:center;gap:10px}
+.chprog .prog{flex:1;height:8px}
+.gloss .chprog .prog{background:rgba(255,255,255,.14)}.gloss .chprog .prog i{background:var(--tint)}
+.chprog small{white-space:nowrap;font-weight:600}
+.chplan.clip .dline:not(.near){display:none}
+.chplan.clip .dline.near+.dline.near{border-top:1px solid var(--line)}
+.chplan .dline.near:first-child,.chplan.clip .dline.near{border-top:0}
+.chplan.clip .dline.near~.dline.near{border-top:1px solid var(--line)}
+main .btn.primary[data-act=ch-new]{display:none!important}
+
+/* ===== челленджи: задание, точки, итог ===== */
+.hide{display:none!important}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--field);border-radius:99px;padding:4px;margin-bottom:12px}
+.seg2 button{border:0;background:none;border-radius:99px;padding:9px 8px;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.seg2 button.on{background:var(--ink);color:var(--on-ink)}
+.prow2{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.prow2 .num{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.prow2 input{padding:9px 12px!important}
+.prow2 .icon{width:32px;height:32px}
+.cpline .dt b{font-weight:600}
+.cpval{display:inline-block;background:var(--tint);color:#111;border-radius:99px;padding:1px 9px;font-weight:700;font-size:13px;margin-left:4px}
+.cpline{align-items:start}
+.cpline .dck{margin-top:1px}
+.cpchart{margin-bottom:14px}
+.cpchart .bars{height:110px}
+.cpdelta{margin:10px 0 0;font-weight:600}
+.chgrid span.cp{position:relative}
+.chgrid span.cp::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--tint)}
+.chgrid span.ok.cp::after{background:var(--tint)}
+.lg.cpd{width:8px;height:8px;border-radius:50%;background:var(--tint);box-shadow:0 0 0 3px var(--field)}
+.cpbtn{background:var(--tint)!important;color:#111!important;white-space:nowrap}
+.chres textarea{margin:0}
+.cpchart .bars,.cpchart .blabels{justify-content:flex-start}
+.cpchart .bars .b,.cpchart .blabels span{flex:0 0 44px}
 /* Telegram: индикатор и безопасные зоны. */
 .sync-status{position:fixed;top:calc(8px + var(--tg-extra-safe-top,0px));right:14px;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 11px;color:var(--muted);font-size:11px;box-shadow:var(--shadow)}
 .tg-app main{padding-top:calc(72px + var(--tg-extra-safe-top,0px))}
@@ -1041,6 +1131,7 @@ const ICONS = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   flag: '<path d="M6 21V4"/><path d="M6 4.5h11l-2.4 4 2.4 4H6"/>',
   year: '<rect x="3" y="4" width="18" height="17" rx="5"/><path d="M3 10h18M8 2v4M16 2v4"/><path d="M12 12.6l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/>',
+  challenge: '<path d="M5 21V4.5"/><path d="M5 4.5c2.5-1.6 4.8-1.6 7 0s4.5 1.6 7 0v9c-2.5 1.6-4.8 1.6-7 0s-4.5-1.6-7 0"/>',
   more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
   profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
@@ -1060,7 +1151,7 @@ function defaults() {
     profile: { name: '', about: '', theme: 'dark', accent: '#bfe3dc' },
     settings: { xp: { easy: 5, medium: 15, hard: 40 }, focusBonus: 5, maxFocus: 3, subXP: 5, holidays: true },
     categories: ['Работа', 'Дом', 'Здоровье', 'Учёба', 'Личное'],
-    tasks: [], goals: [], wishes: [], journal: [], events: [], reviews: [], yearReviews: {},
+    tasks: [], goals: [], wishes: [], journal: [], events: [], reviews: [], yearReviews: {}, challenges: [],
     meta: { created: new Date().toISOString(), lastBackup: null }
   };
 }
@@ -1125,7 +1216,7 @@ function normalizeCloud(d) {
   return state;
 }
 function hasUserData(data) {
-  return ['tasks', 'goals', 'wishes', 'journal', 'events', 'reviews'].some(key => data?.[key]?.length)
+  return ['tasks', 'goals', 'wishes', 'journal', 'events', 'reviews', 'challenges'].some(key => data?.[key]?.length)
     || Object.keys(data?.yearReviews || {}).length > 0
     || !!data?.profile?.name || !!data?.profile?.about;
 }
@@ -1816,6 +1907,7 @@ function vToday() {
     <div class="row"><h2>${(UI.heroV || S.meta.heroV || 'A') === 'A' ? `<span class="fic">${icon('star')}</span>` : ''}${(UI.heroV || S.meta.heroV || 'A') === 'C' ? 'Сейчас главное' : 'Главное на сегодня'}</h2><span class="sp"></span><span class="chip">${focusCount(d)} из ${S.settings.maxFocus}</span></div>
     ${focus.length || focusSubs(d).length ? focus.map(t => taskRow(t)).join('') + focusSubs(d).map(([t, s]) => subRow(t, s)).join('') : '<div class="empty">Выберите 1–3 главные задачи или шага — нажмите на звёздочку у задачи. Остальное подождёт, и это нормально.</div>'}
   </div>
+  ${todayChallenges()}
   <div class="card">
     <h2>Ещё на сегодня</h2>
     <form class="quick" data-form="quick" style="margin-bottom:10px">
@@ -2035,6 +2127,81 @@ function vYear() {
       <button class="btn primary">Сохранить</button>
     </form></div>`;
 }
+
+const chStatusChip = (c, I) => c.status === 'done' ? '<span class="chip xp">пройден</span>' : c.status === 'failed' ? '<span class="chip danger">прерван</span>'
+  : !I.started ? `<span class="chip">начнётся ${relDate(c.start)}</span>` : '<span class="chip on">идёт</span>';
+const chRhythm = c => c.days.length === 7 ? 'каждый день' : c.days.length === 5 && [0, 1, 2, 3, 4].every(x => c.days.includes(x)) ? 'по будням' : c.days.length + ' ' + plural(c.days.length, 'день', 'дня', 'дней') + ' в неделю';
+function chDots(c, I, max = 60) {
+  const T = today(), ds_ = I.dates.slice(0, max);
+  return `<div class="chdots">${ds_.map(d => `<i class="${c.checks[d] ? 'ok' : d < T ? 'miss' : d === T ? 'now' : ''}" title="${fmt(d, { day: 'numeric', month: 'short' })}"></i>`).join('')}${I.dates.length > max ? `<small>+${I.dates.length - max}</small>` : ''}</div>`;
+}
+function vChallenges() {
+  if (UI.chId && S.challenges.some(c => c.id === UI.chId)) return vChallenge(S.challenges.find(c => c.id === UI.chId));
+  const order = { active: 0, done: 1, failed: 2 }, list = S.challenges.slice().sort((a, b) => order[a.status] - order[b.status] || (a.end || '').localeCompare(b.end || ''));
+  const card = c => { const I = chInfo(c), act = c.status === 'active';
+    return `<div class="card chcard ${act ? 'gloss' : c.status}" data-act="ch-open" data-id="${c.id}">
+      <div class="row">${chStatusChip(c, I)}${c.status !== 'active' && !c.summary ? '<span class="chip">запишите итог</span>' : ''}<span class="sp"></span><small>${chRhythm(c)}</small></div>
+      <b class="ch-title">${esc(c.title)}</b>
+      <div class="chstats">
+        <div><b>${act ? I.daysLeft : c.status === 'failed' ? I.missed.length : (c.attempts || []).length + 1}</b><small>${act ? plural(I.daysLeft, 'день остался', 'дня осталось', 'дней осталось') : c.status === 'failed' ? 'пропущено' : 'попытка'}</small></div>
+        <div><b>${I.done}<span>/${I.total}</span></b><small>дней отмечено</small></div>
+        <div><b>${I.success}%</b><small>успех</small></div>
+      </div>
+      <div class="chprog"><div class="prog"><i style="width:${I.pct}%"></i></div><small>${I.pct}%${act && I.streak ? `, серия ${I.streak}` : ''}</small></div>
+      ${chDots(c, I)}
+    </div>`; };
+  return `<div class="row"><div><h1>Мои челленджи</h1><p class="sub">Отмечайте каждый день. Пропуск — и челлендж придётся начать заново.</p></div><span class="sp"></span><button class="btn primary" data-act="ch-new">+ Челлендж</button></div>
+  ${list.length ? `<div class="chlist">${list.map(card).join('')}</div>` : '<div class="empty">Челленджей пока нет. Например: «10 минут растяжки каждый день, 30 дней».</div>'}`;
+}
+function vChallenge(c) {
+  const I = chInfo(c), T = today(), cps = cpSet(c, I.total), pts = c.points || [];
+  const months = []; let m = c.start.slice(0, 8) + '01';
+  while (m <= c.end && months.length < 14) { months.push(m); m = addMonths(m, 1); }
+  const cal = months.map(m1 => { const f = parse(m1), last = ds(new Date(f.getFullYear(), f.getMonth() + 1, 0)), from = weekStart(m1), to = addDays(weekStart(last), 6), n = diffDays(from, to) + 1;
+    return `<div class="chmonth"><b>${MONTHS[f.getMonth()]} ${f.getFullYear()}</b><div class="chgrid">${WD.map(x => `<span class="h">${x}</span>`).join('')}${[...Array(n)].map((_, i) => { const d = addDays(from, i), inM = d.slice(0, 7) === m1.slice(0, 7), on = inM && d >= c.start && d <= c.end && c.days.includes(wdOf(d));
+      const cls = !inM ? 'out' : !on ? 'off' : c.checks[d] ? 'ok' : d < T ? 'miss' : d === T ? 'now' : 'todo';
+      return `<span class="${cls} ${on && cps.has(I.dates.indexOf(d)) ? 'cp' : ''}">${inM ? parse(d).getDate() : ''}</span>`; }).join('')}</div></div>`; }).join('');
+  const task = I.isToday ? chTask(c, I.idxToday) : '';
+  return `<button type="button" class="back" data-act="ch-back">${icon('left')}Челленджи</button>
+  <div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><h1>${esc(c.title)}</h1>${c.desc ? `<p class="sub" style="white-space:pre-wrap;margin-bottom:12px">${esc(c.desc)}</p>` : ''}</div><span class="sp"></span>
+    <button class="icon" data-act="ch-edit" data-id="${c.id}" title="Изменить" style="background:var(--card)">${icon('edit')}</button></div>
+  <div class="chips" style="margin:0 0 14px">${chStatusChip(c, I)}<span class="chip">${chRhythm(c)}</span><span class="chip">${fmt(c.start, { day: 'numeric', month: 'short' })} – ${fmt(c.end, { day: 'numeric', month: 'short' })}</span>${c.misses ? `<span class="chip">можно пропустить ${c.misses}</span>` : ''}</div>
+  <div class="card gloss chhero">
+    ${c.status === 'active' && I.isToday ? `<small>Сегодня, день ${I.idxToday + 1} из ${I.total}</small><b class="chtask">${esc(task) || 'Сделать задание дня'}</b>
+      <button class="chbtn ${I.checkedToday ? 'on' : ''}" data-act="ch-check" data-id="${c.id}">${I.checkedToday ? icon('check') + 'Сегодня отмечено' : 'Отметить день'}</button>`
+    : c.status === 'active' ? `<small>${I.started ? 'Сегодня выходной в челлендже' : 'Челлендж ещё не начался'}</small><b class="chtask">${I.started ? 'Следующий день — ' + relDate(I.dates.find(d => d > T) || c.end) : 'Старт ' + relDate(c.start)}</b>`
+    : c.status === 'done' ? `<small>Готово</small><b class="chtask">Челлендж пройден: ${I.done} ${plural(I.done, 'день', 'дня', 'дней')} без срывов</b>`
+    : `<small>Пропущен день: ${c.failedOn ? fmt(c.failedOn, { day: 'numeric', month: 'long' }) : ''}</small><b class="chtask">Челлендж прерван. Это не страшно — начните заново</b><button class="chbtn" data-act="ch-restart" data-id="${c.id}">Начать заново</button>`}
+    <div class="ygrid" style="margin-top:16px"><div><b>${I.done}<span style="font-size:15px;color:rgba(255,255,255,.5)">/${I.total}</span></b><small>дней отмечено</small></div><div><b>${I.success}%</b><small>успех</small></div><div><b>${I.streak}</b><small>серия подряд</small></div></div>
+  </div>
+  <div class="card"><div class="row"><h2>Календарь челленджа</h2></div>
+    <div class="legend" style="padding:0 0 10px"><span><i class="lg ok"></i>отмечено</span><span><i class="lg miss"></i>пропуск</span><span><i class="lg todo"></i>впереди</span><span><i class="lg off"></i>не нужно</span>${cps.size ? '<span><i class="lg cpd"></i>ключевая точка</span>' : ''}</div>
+    <div class="chcal">${cal}</div></div>
+  ${c.status !== 'active' ? `<div class="card chres"><h2>Итог</h2>
+    <form data-form="chResult" data-id="${c.id}"><textarea name="summary" rows="4" placeholder="${c.status === 'done' ? 'Что получилось? Что изменилось за эти дни?' : 'Что помешало? Что сделать по-другому в следующий раз?'}">${esc(c.summary || '')}</textarea>
+    <div class="row" style="margin-top:10px"><small>${c.summary ? 'Итог сохранён' : 'Запишите пару слов — потом будет интересно перечитать'}</small><span class="sp"></span><button class="btn primary sm">Сохранить итог</button></div></form></div>` : ''}
+  <div class="card"><div class="row"><h2>Ключевые точки</h2><span class="sp"></span><button class="btn sm" data-act="cp-new" data-id="${c.id}">+ Записать</button></div>
+    ${c.metric && pts.filter(p => p.value !== null && p.value !== undefined).length >= 2 ? `<div class="cpchart"><small>${esc(c.metric)}</small>${(() => { const vs = pts.filter(p => p.value !== null && p.value !== undefined); return bars(vs.map(p => p.value), vs.map(p => fmt(p.date, { day: 'numeric', month: 'numeric' })), vs.map(p => `${fmt(p.date)}: ${p.value}`)); })()}
+      ${(() => { const vs = pts.filter(p => p.value !== null && p.value !== undefined), a = vs[0].value, b = vs[vs.length - 1].value, dlt = b - a; return `<p class="cpdelta">${dlt === 0 ? 'Пока без изменений' : `${dlt > 0 ? '+' : ''}${num(Math.round(dlt * 100) / 100)} с первой точки`} <span class="muted">(${num(a)} → ${num(b)})</span></p>`; })()}</div>` : ''}
+    <div class="drows">
+      ${pts.map(p => { const di = I.dates.indexOf(p.date); return `<div class="dline cpline" data-act="cp-edit" data-id="${c.id}" data-p="${p.id}"><span class="dck">${icon('check')}</span><span class="dt"><b>${di >= 0 ? 'День ' + (di + 1) : fmt(p.date, { day: 'numeric', month: 'short' })}</b>${p.value !== null && p.value !== undefined ? ` <span class="cpval">${num(p.value)}${c.metric ? ' ' + esc(c.metric.split(',').pop().trim()) : ''}</span>` : ''}${p.note ? `<br><span class="muted">${esc(p.note)}</span>` : ''}</span><small>${fmt(p.date, { day: 'numeric', month: 'short' })}</small><span></span></div>`; }).join('')}
+      ${c.status === 'active' ? [...cps].filter(i => I.dates[i] >= T && !pts.some(p => p.date === I.dates[i])).slice(0, 3).map(i => `<div class="dline open"><span class="dck"></span><span class="dt muted">День ${i + 1}</span><small>${relDate(I.dates[i])}</small><span></span></div>`).join('') : ''}
+    </div>
+    ${!pts.length && !cps.size ? '<small>Записывайте, как меняется результат: например, сколько секунд держите планку. Так прогресс будет виден.</small>' : ''}
+  </div>
+  ${isDiff(c) && (c.plan || []).length ? `<div class="card"><h2>Задания по дням</h2><div class="drows chplan ${I.dates.length > 8 ? 'clip' : ''}">${I.dates.map((d, i) => `<div class="dline ${c.checks[d] ? '' : 'open'} ${i >= Math.max(0, (I.idxToday >= 0 ? I.idxToday : I.done) - 1) && i < Math.max(0, (I.idxToday >= 0 ? I.idxToday : I.done) - 1) + 7 ? 'near' : ''}"><span class="dck">${c.checks[d] ? icon('check') : ''}</span><span class="dt">День ${i + 1}: ${esc(chTask(c, i))}</span><small>${fmt(d, { day: 'numeric', month: 'short' })}</small><span></span></div>`).join('')}</div>${I.dates.length > 8 ? `<button type="button" class="btn sm" style="margin-top:10px" onclick="this.previousElementSibling.classList.toggle('clip');this.textContent=this.previousElementSibling.classList.contains('clip')?'Показать все дни':'Свернуть'">Показать все дни</button>` : ''}</div>` : ''}
+  ${(c.attempts || []).length ? `<div class="card"><h2>Прошлые попытки</h2><div class="drows">${c.attempts.slice().reverse().map(a => `<div class="dline open"><span class="dck"></span><span class="dt">${fmt(a.start, { day: 'numeric', month: 'short' })} – ${fmt(a.end, { day: 'numeric', month: 'short' })}</span><small>${a.done} из ${a.total}</small><span class="chip ${a.result === 'failed' ? 'danger' : a.result === 'done' ? 'xp' : ''}">${a.result === 'failed' ? 'прерван' : a.result === 'done' ? 'пройден' : 'заново'}</span></div>${a.note ? `<p class="muted" style="margin:0 0 8px 32px;font-size:13.5px;white-space:pre-wrap">${esc(a.note)}</p>` : ''}`).join('')}</div></div>` : ''}
+  ${c.status === 'active' && I.started ? `<button class="btn savebig ghost" data-act="ch-restart" data-id="${c.id}" style="background:var(--card)">Начать заново</button>` : ''}`;
+}
+function todayChallenges() {
+  const T = today(), list = (S.challenges || []).filter(c => c.status === 'active').map(c => [c, chInfo(c)]).filter(([c, I]) => I.isToday);
+  if (!list.length) return '';
+  return `<div class="card chtoday"><div class="row"><h2><span class="fic">${icon('challenge')}</span>Челленджи</h2><span class="sp"></span><a class="muted" href="#challenges" style="font-size:13px">все</a></div>
+    ${list.map(([c, I]) => `<div class="chrow ${I.checkedToday ? 'on' : ''}">
+      <button class="check ${I.checkedToday ? 'ckd' : ''}" data-act="ch-check" data-id="${c.id}" title="${I.checkedToday ? 'Снять отметку' : 'Отметить день'}">${I.checkedToday ? icon('check') : ''}</button>
+      <div class="tbody" data-act="ch-open" data-id="${c.id}"><div class="ttitle">${esc(c.title)}</div><small>День ${I.idxToday + 1} из ${I.total}${chTask(c, I.idxToday) ? ': ' + esc(chTask(c, I.idxToday)) : ''}</small></div>
+      ${cpSet(c, I.total).has(I.idxToday) && !(c.points || []).some(p => p.date === T) ? `<button class="btn sm cpbtn" data-act="cp-new" data-id="${c.id}">Записать прогресс</button>` : `<span class="chip ${I.streak ? 'xp' : ''}">${I.streak ? 'серия ' + I.streak : '+' + c.xp + ' XP'}</span>`}</div>`).join('')}</div>`;
+}
 function vStats() {
   const d = today(), xp = totalXP(), L = levelInfo(xp);
   const days = [...Array(30)].map((_, i) => addDays(d, i - 29));
@@ -2135,9 +2302,148 @@ function vProfile() {
       <a class="btn" href="#wishes" style="margin-top:10px;width:100%;text-decoration:none">Все желания</a>
     </div>
     <div class="card plist">
-      ${[['inbox', 'Дела и мысли без даты', inboxN], ['journal', 'Записи о днях и настроение'], ['week', 'Итоги и фокус на неделю'], ['year', 'Цифры, цели и мысли о годе'], ['stats', 'XP, серии и история']].map(([k, sub, n]) =>
+      ${[['challenges', 'Каждый день без пропусков', (S.challenges || []).filter(c => c.status === 'active').length], ['inbox', 'Дела и мысли без даты', inboxN], ['journal', 'Записи о днях и настроение'], ['week', 'Итоги и фокус на неделю'], ['year', 'Цифры, цели и мысли о годе'], ['stats', 'XP, серии и история']].map(([k, sub, n]) =>
         `<a class="prow" href="#${k}"><span class="pic">${icon(k)}</span><span class="ptx"><b>${VIEWS[k][0]}</b><small>${sub}</small></span>${n ? cnt(n, 'hot') : ''}<span class="chev">${icon('right')}</span></a>`).join('')}
     </div>`;
+}
+
+
+/* ---------- челленджи ---------- */
+const DUR = [['d7', '7 дней'], ['d14', '14 дней'], ['d21', '21 день'], ['d30', '30 дней'], ['m1', '1 месяц'], ['d45', '45 дней'], ['m2', '2 месяца'], ['m3', '3 месяца'], ['m6', '6 месяцев'], ['d100', '100 дней']];
+const CPK = [['none', 'Не нужны'], ['k7', 'Каждые 7 дней'], ['k10', 'Каждые 10 дней'], ['sme', 'В начале, середине и конце']];
+const chEnd = (start, dur) => dur.k === 'm' ? addDays(addMonths(start, dur.n), -1) : addDays(start, Math.max(1, dur.n) - 1);
+function chDates(c) { const out = []; let d = c.start, g = 0; while (d <= c.end && g++ < 1200) { if (c.days.includes(wdOf(d))) out.push(d); d = addDays(d, 1); } return out; }
+function chInfo(c) {
+  const T = today(), dates = chDates(c), total = dates.length, done = dates.filter(d => c.checks[d]).length;
+  const passed = dates.filter(d => d < T), missed = passed.filter(d => !c.checks[d]), idxToday = dates.indexOf(T);
+  const due = passed.length + (idxToday >= 0 && c.checks[T] ? 1 : 0);
+  let streak = 0; for (let i = (idxToday >= 0 && !c.checks[T] ? idxToday - 1 : (idxToday >= 0 ? idxToday : passed.length - 1)); i >= 0 && c.checks[dates[i]]; i--) streak++;
+  const daysLeft = c.end >= T ? diffDays(T, c.end) + 1 : 0, left = dates.filter(d => d >= T && !c.checks[d]).length;
+  return { dates, total, done, missed, idxToday, isToday: idxToday >= 0, checkedToday: !!c.checks[T], streak, daysLeft, left,
+    pct: total ? Math.round(done / total * 100) : 0, success: due ? Math.round(done / due * 100) : 100, started: c.start <= T };
+}
+function cpSet(c, total) { const k = c.cpk || 'none', out = new Set();
+  if (k === 'k7' || k === 'k10') { const n = +k.slice(1); for (let i = n - 1; i < total; i += n) out.add(i); out.add(total - 1); }
+  if (k === 'sme' && total) { out.add(0); out.add(Math.floor((total - 1) / 2)); out.add(total - 1); }
+  return out; }
+const isDiff = c => c.planMode ? c.planMode === 'diff' : (c.plan || []).some(x => x && x.trim());
+const chTask = (c, i) => { const plan = isDiff(c) ? (c.plan || []).filter(x => x.trim()) : []; return plan.length ? plan[i % plan.length] : (c.desc || ''); };
+function checkChallenges(silent) {
+  (S.challenges || []).forEach(c => { if (c.status !== 'active') return;
+    const I = chInfo(c);
+    if (I.missed.length > (c.misses || 0)) { c.status = 'failed'; c.failedOn = I.missed[c.misses || 0]; if (!silent) toast(`Челлендж «${c.title}» прерван — день пропущен`, 'err'); }
+    else if (I.total && I.done === I.total) { c.status = 'done'; c.doneAt = new Date().toISOString();
+      if (c.bonus) S.events.push({ id: uid(), challengeId: c.id, chBonus: true, title: `Челлендж пройден: ${c.title}`, category: 'Челлендж', at: c.doneAt, date: today(), xp: Number(c.bonus), focus: false });
+      if (!silent) toast(`Челлендж «${c.title}» пройден!`, 'xp'); }
+  });
+}
+function chCheck(id) {
+  const c = S.challenges.find(x => x.id === id); if (!c || c.status === 'failed') return; const T = today(), I = chInfo(c); if (!I.isToday) return;
+  if (c.checks[T]) { delete c.checks[T]; S.events = S.events.filter(e => !(e.challengeId === id && e.date === T && !e.chBonus));
+    if (c.status === 'done') { c.status = 'active'; S.events = S.events.filter(e => !(e.challengeId === id && e.chBonus)); } toast('Отметка снята'); }
+  else { c.checks[T] = true; S.events.push({ id: uid(), challengeId: id, title: `${c.title}, день ${I.idxToday + 1}`, category: 'Челлендж', at: new Date().toISOString(), date: T, xp: Number(c.xp) || 0, focus: false });
+    toast(`${c.title}: день ${I.idxToday + 1} из ${I.total} +${Number(c.xp) || 0} XP`, 'xp'); checkChallenges(); }
+  save(); checkWishes(); render();
+}
+function chRestart(id) {
+  const c = S.challenges.find(x => x.id === id); if (!c) return; const I = chInfo(c);
+  (c.attempts = c.attempts || []).push({ start: c.start, end: c.end, result: c.status === 'failed' ? 'failed' : c.status === 'done' ? 'done' : 'stopped', done: I.done, total: I.total, note: c.summary || '', at: new Date().toISOString() });
+  c.start = today(); c.end = chEnd(c.start, c.dur); c.checks = {}; c.status = 'active'; c.failedOn = null; c.doneAt = null; c.summary = '';
+  save(); toast('Начинаем заново. Сегодня — день 1'); render();
+}
+function chModal(id) {
+  const c = id ? S.challenges.find(x => x.id === id) : { title: '', desc: '', plan: ['', '', ''], planMode: 'same', start: today(), dur: { k: 'd', n: 30 }, days: [0, 1, 2, 3, 4, 5, 6], misses: 0, xp: 10, bonus: 100, cpk: 'k7', metric: '' };
+  if (!c) return;
+  let durKey = (c.dur.k + c.dur.n); if (!DUR.some(([k]) => k === durKey)) durKey = 'd30';
+  let days = [...c.days], mode = c.planMode || ((c.plan || []).filter(Boolean).length ? 'diff' : 'same'), plan = (c.plan || []).length ? [...c.plan] : ['', '', ''];
+  const body = `
+    <label>Название<input name="title" data-need value="${esc(c.title)}" placeholder="Например: растяжка 10 минут"></label>
+    <div class="row2">
+      <label>Начало<input type="date" name="start" value="${c.start}"></label>
+      <label>Длительность<select name="durk">${DUR.map(([k, v]) => `<option value="${k}" ${k === durKey ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+    </div>
+    <div class="rlabel" style="margin-top:2px">В какие дни отмечать</div>
+    <div class="wdpick" id="chDays"></div>
+    <div class="row" style="gap:6px;margin:8px 0 10px"><button type="button" class="btn sm" data-q="all">Каждый день</button><button type="button" class="btn sm" data-q="wk">По будням</button></div>
+    <div class="chsum" id="chSum" style="margin-bottom:16px"></div>
+    <div class="rlabel">Задание</div>
+    <div class="seg2" id="planMode"><button type="button" data-m="same">Одно на каждый день</button><button type="button" data-m="diff">Разное по дням</button></div>
+    <div id="sameBox"><label>Что делать каждый день<textarea name="desc" rows="2" placeholder="Например: 10 минут растяжки утром">${esc(c.desc)}</textarea></label></div>
+    <div id="diffBox"><div id="planRows"></div>
+      <div class="row" style="gap:6px;margin:6px 0 6px"><button type="button" class="btn sm" id="planAdd">+ день</button><button type="button" class="btn sm ghost" id="planFill"></button></div>
+      <small id="planHint" style="display:block;margin-bottom:14px"></small></div>
+    <div class="rlabel" style="margin-top:4px">Ключевые точки — когда записывать прогресс</div>
+    <div class="row2">
+      <label>Как часто<select name="cpk">${CPK.map(([k, v]) => `<option value="${k}" ${k === (c.cpk || 'none') ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label>Что отслеживаем <span class="opt">необязательно</span><input name="metric" value="${esc(c.metric || '')}" placeholder="Например: планка, сек"></label>
+    </div>
+    <div class="row2">
+      <label>Можно пропустить<select name="misses">${[0, 1, 2, 3].map(n => `<option value="${n}" ${n === (c.misses || 0) ? 'selected' : ''}>${n ? n + ' ' + plural(n, 'день', 'дня', 'дней') : 'ни одного дня'}</option>`).join('')}</select></label>
+      <label>XP за день<input type="number" name="xp" min="0" value="${c.xp}"></label>
+    </div>
+    <label>Бонус за весь челлендж, XP<input type="number" name="bonus" min="0" value="${c.bonus}"></label>
+    ${id && Object.keys(c.checks || {}).length ? '<small style="display:block;margin-top:4px">Если поменять начало, длительность или дни, уже сделанные отметки сохранятся.</small>' : ''}`;
+  const extra = id ? `<button type="button" class="btn danger" id="delCh">Удалить</button>` : '';
+  const read = f => { const v = Object.fromEntries(new FormData(f)), k = v.durk || 'd30'; return { v, dur: { k: k[0], n: +k.slice(1) }, start: v.start || today() }; };
+  const total = f => { const { dur, start } = read(f); return chDates({ start, end: chEnd(start, dur), days, checks: {} }).length; };
+  const f = openModal(id ? 'Челлендж' : 'Новый челлендж', body, (fd, form) => {
+    const { v, dur, start } = read(form);
+    if (!v.title.trim()) return 'Напишите название челленджа';
+    if (!days.length) return 'Выберите хотя бы один день недели';
+    const cleanPlan = plan.map(x => x.trim());
+    if (mode === 'diff' && !cleanPlan.some(Boolean)) return 'Впишите задание хотя бы на один день';
+    if (mode === 'same' && !v.desc.trim()) return 'Напишите, что делать каждый день';
+    const data = { title: v.title.trim(), desc: mode === 'same' ? v.desc.trim() : (c.desc || ''), plan: cleanPlan, planMode: mode, start, dur, end: chEnd(start, dur), days: days.slice().sort(),
+      misses: +v.misses || 0, xp: +v.xp || 0, bonus: +v.bonus || 0, cpk: v.cpk, metric: v.metric.trim() };
+    if (mode === 'diff') { while (data.plan.length && !data.plan[data.plan.length - 1]) data.plan.pop(); data.plan = data.plan.map((x, i) => x || data.plan[i - 1] || ''); }
+    if (!chDates({ ...data, checks: {} }).length) return 'В этом промежутке нет ни одного выбранного дня';
+    if (id) Object.assign(c, data); else S.challenges.push({ id: uid(), createdAt: new Date().toISOString(), status: 'active', checks: {}, attempts: [], points: [], ...data });
+    checkChallenges();
+  }, extra, id ? 'Сохранить' : 'Начать');
+  const box = f.querySelector('#chDays'), sum = f.querySelector('#chSum'), rows = f.querySelector('#planRows'), hint = f.querySelector('#planHint'), fill = f.querySelector('#planFill');
+  const drawSum = () => { box.innerHTML = WD.map((x, i) => `<button type="button" data-wd="${i}" class="${days.includes(i) ? 'on' : ''}">${x}</button>`).join('');
+    const { dur, start } = read(f), end = chEnd(start, dur), n = total(f);
+    sum.innerHTML = days.length ? `${fmt(start, { day: 'numeric', month: 'long' })} — ${fmt(end, { day: 'numeric', month: 'long' })}. <b>${n} ${plural(n, 'день', 'дня', 'дней')}</b> с отметкой, ${days.length === 7 ? 'каждый день' : days.length === 5 && [0, 1, 2, 3, 4].every(x => days.includes(x)) ? 'по будням' : days.length + ' ' + plural(days.length, 'день', 'дня', 'дней') + ' в неделю'}` : 'Выберите дни недели';
+    drawHint(); };
+  const drawHint = () => { const n = total(f), filled = plan.filter(x => x.trim()), k = filled.length;
+    fill.textContent = plan.length < n ? `Расписать все ${n} ${plural(n, 'день', 'дня', 'дней')}` : ''; fill.hidden = plan.length >= n;
+    hint.innerHTML = !k ? 'Впишите задания. Например: день 1 — ноги, день 2 — руки, день 3 — пресс.'
+      : plan.length >= n ? `Задания расписаны на все ${n} ${plural(n, 'день', 'дня', 'дней')}.`
+      : `${plan.length} ${plural(plan.length, 'задание', 'задания', 'заданий')} на ${n} ${plural(n, 'день', 'дня', 'дней')} — они пойдут по кругу: день ${plan.length + 1} снова «${esc(plan[0].trim() || filled[0])}».`; };
+  const drawRows = () => { rows.innerHTML = plan.map((x, i) => `<div class="prow2"><span class="num">${i + 1}</span><input data-i="${i}" value="${esc(x)}" placeholder="День ${i + 1}: задание" autocomplete="off"><button type="button" class="icon" data-rm="${i}" title="Убрать день" ${plan.length < 2 ? 'disabled' : ''}>${icon('x')}</button></div>`).join(''); drawHint(); };
+  const drawMode = () => { f.querySelectorAll('#planMode button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+    f.querySelector('#sameBox').classList.toggle('hide', mode !== 'same'); f.querySelector('#diffBox').classList.toggle('hide', mode !== 'diff'); };
+  rows.addEventListener('input', e => { if (e.target.dataset.i) { plan[+e.target.dataset.i] = e.target.value; drawHint(); } });
+  rows.addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { plan.splice(+b.dataset.rm, 1); drawRows(); } });
+  rows.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const i = +e.target.dataset.i; if (i === plan.length - 1) { plan.push(''); drawRows(); } rows.querySelector(`[data-i="${i + 1}"]`)?.focus(); } });
+  f.querySelector('#planAdd').onclick = () => { plan.push(''); drawRows(); rows.querySelector(`[data-i="${plan.length - 1}"]`)?.focus(); };
+  fill.onclick = () => { const n = total(f), base = plan.slice(); while (plan.length < n) plan.push(base.filter(x => x.trim()).length ? '' : ''); drawRows(); };
+  f.querySelector('#planMode').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { mode = b.dataset.m; drawMode(); if (mode === 'diff') rows.querySelector('input')?.focus(); } });
+  box.addEventListener('click', e => { const b = e.target.closest('[data-wd]'); if (!b) return; const i = +b.dataset.wd; days = days.includes(i) ? days.filter(x => x !== i) : [...days, i]; drawSum(); });
+  f.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { days = b.dataset.q === 'all' ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4]; drawSum(); });
+  f.addEventListener('change', e => { if (['durk', 'start'].includes(e.target.name)) drawSum(); });
+  f.addEventListener('input', e => { if (e.target.name === 'start') drawSum(); });
+  drawRows(); drawMode(); drawSum();
+  if (id) f.querySelector('#delCh').onclick = async () => {
+    if (!(await ask('Удалить челлендж? Полученный за него XP останется.'))) return;
+    S.challenges = S.challenges.filter(x => x.id !== id); if (UI.chId === id) UI.chId = null; closeModal(); save(); render(); };
+}
+function cpModal(chId, pid) {
+  const c = S.challenges.find(x => x.id === chId); if (!c) return; c.points = c.points || [];
+  const p = pid ? c.points.find(x => x.id === pid) : { date: today(), value: '', note: '' }; if (!p) return;
+  const I = chInfo(c), idx = I.dates.indexOf(p.date);
+  const body = `${c.metric ? `<label>${esc(c.metric)}<input type="number" step="any" name="value" value="${p.value ?? ''}" placeholder="Сколько сейчас"></label>` : ''}
+    <label>Как успехи<textarea name="note" rows="4" data-need placeholder="Что изменилось, что стало легче, что заметила">${esc(p.note)}</textarea></label>
+    <label>Дата<input type="date" name="date" value="${p.date}"></label>`;
+  const extra = pid ? `<button type="button" class="btn danger" id="delCp">Удалить</button>` : '';
+  const f = openModal(`Ключевая точка${idx >= 0 ? ', день ' + (idx + 1) : ''}`, body, fd => {
+    const v = Object.fromEntries(fd), val = v.value === undefined || v.value === '' ? null : Number(v.value);
+    if (!v.note.trim() && val === null) return c.metric ? 'Запишите значение или пару слов' : 'Напишите пару слов о прогрессе';
+    const data = { date: v.date || today(), value: val, note: v.note.trim() };
+    if (pid) Object.assign(p, data); else c.points.push({ id: uid(), ...data });
+    c.points.sort((a, b) => a.date.localeCompare(b.date)); toast('Точка записана');
+  }, extra);
+  if (pid) f.querySelector('#delCp').onclick = async () => { if (!(await ask('Удалить эту точку?'))) return; c.points = c.points.filter(x => x.id !== pid); closeModal(); save(); render(); };
 }
 
 /* ---------- календарь ---------- */
@@ -2244,8 +2550,8 @@ function dayPanel(day) {
 
 /* ---------- рендер ---------- */
 const VIEWS = { today: ['Сегодня', '', vToday], calendar: ['Календарь', '', vCalendar], tasks: ['Задачи', '', vTasks], goals: ['Цели', '', vGoals], profile: ['Профиль', '', vProfile],
-  wishes: ['Желания', '', vWishes], journal: ['Мой дневник', '', vJournal], stats: ['Статистика', '', vStats], week: ['Обзор недели', '', vWeek], year: ['Итоги года', '', vYear], inbox: ['Идеи', '', vInbox], settings: ['Настройки', '', vSettings] };
-const CHILD = ['wishes', 'journal', 'stats', 'week', 'year', 'inbox', 'settings'];
+  wishes: ['Желания', '', vWishes], journal: ['Мой дневник', '', vJournal], stats: ['Статистика', '', vStats], week: ['Обзор недели', '', vWeek], year: ['Итоги года', '', vYear], challenges: ['Мои челленджи', '', vChallenges], inbox: ['Идеи', '', vInbox], settings: ['Настройки', '', vSettings] };
+const CHILD = ['wishes', 'challenges', 'journal', 'stats', 'week', 'year', 'inbox', 'settings'];
 const route = h => h === 'more' ? 'profile' : VIEWS[h] ? h : null;
 let view = route(location.hash.slice(1)) || 'today';
 
@@ -2257,7 +2563,7 @@ function applyTheme() {
   document.documentElement.style.setProperty('--tint', '#bfe3dc');
 }
 function render() {
-  checkWishes(true); applyTheme();
+  checkChallenges(); checkWishes(true); applyTheme();
   const d = today();
   const counts = { today: S.tasks.filter(t => t.status === 'todo' && onDay(t, d)).length + datedSubs(x => x <= d).length, inbox: S.tasks.filter(t => t.status === 'todo' && !t.date && !isProject(t)).length,
     profile: S.wishes.filter(w => w.state === 'open').length || '' };
@@ -2275,7 +2581,7 @@ function render() {
   const oldTabs = {}; main.querySelectorAll('.tabs').forEach(tb => { const on = tb.querySelector('button.on'); if (on) oldTabs[tb.querySelector('button')?.dataset.act] = [on.offsetLeft, on.offsetWidth]; });
   const oldRows = new Map(); if (!changed) main.querySelectorAll('[data-key]').forEach(el => { if (!oldRows.has(el.dataset.key)) oldRows.set(el.dataset.key, el.getBoundingClientRect()); });
   const oldCards = changed ? [] : [...main.querySelectorAll('.card')].map(c => c.getBoundingClientRect().height);
-  main.innerHTML = (CHILD.includes(view) ? `<a class="back" href="#profile">${icon('left')}Профиль</a>` : '') + VIEWS[view][2]();
+  main.innerHTML = (CHILD.includes(view) && !(view === 'challenges' && UI.chId) ? `<a class="back" href="#profile">${icon('left')}Профиль</a>` : '') + VIEWS[view][2]();
   UI.calAnim = null;
   if (!changed && !REDUCED && oldRows.size) smoothMove(main, oldRows, oldCards);
   if (!REDUCED) {
@@ -2294,6 +2600,7 @@ function render() {
   moveNavInd(firstRun || REDUCED); closeMenu(); enhanceSelects(main);
   const FABS = { today: ['new-task', '+ Задача'], tasks: ['new-task', '+ Задача'], goals: ['goal-new', '+ Цель'], wishes: ['wish-new', '+ Желание'], journal: ['journal-new', '+ Запись'] };
   if (view === 'goals' && UI.goalId) FABS.goals = ['new-task', '+ Задача'];
+  if (!UI.chId) FABS.challenges = ['ch-new', '+ Челлендж'];
   const fab = document.getElementById('fab'), fv = FABS[view];
   if (view === 'goals' && UI.goalId) fab.dataset.goal = UI.goalId; else delete fab.dataset.goal;
   if (fv) { const was = fab.dataset.act; fab.dataset.act = fv[0]; fab.textContent = fv[1]; fab.hidden = false;
@@ -2449,6 +2756,12 @@ const ACT = {
   week: (_, el) => { const v = +el.dataset.v; UI.weekOff = v === 0 ? 0 : UI.weekOff + v; render(); },
   year: (_, el) => { UI.yearOff = Math.min(0, (UI.yearOff || 0) + +el.dataset.v); render(); },
   'goal-jump': id => { nav('goals'); UI.goalId = id; render.last = null; render(); },
+  'ch-new': () => chModal(), 'ch-edit': id => chModal(id),
+  'cp-new': id => cpModal(id), 'cp-edit': (id, el) => cpModal(id, el.dataset.p),
+  'ch-open': id => { if (view !== 'challenges') nav('challenges'); UI.chId = id; render.last = null; render(); scrollTo(0, 0); },
+  'ch-back': () => { UI.chId = null; render.last = null; render(); scrollTo(0, 0); },
+  'ch-check': (id, el) => { const row = el.closest('.chrow'); if (row && !REDUCED && !row.classList.contains('on')) { row.classList.add('on'); el.classList.add('ckd'); el.innerHTML = icon('check'); setTimeout(() => chCheck(id), 220); } else chCheck(id); },
+  'ch-restart': async id => { const c = S.challenges.find(x => x.id === id); if (c && c.status === 'active' && !(await ask('Начать челлендж заново с сегодняшнего дня? Текущие отметки уйдут в историю попыток.', 'Начать заново', false))) return; chRestart(id); },
   'goal-new': () => goalModal(), 'goal-edit': id => goalModal(id),
   'goal-open': id => { UI.goalId = id; render.last = null; render(); scrollTo(0, 0); },
   'goal-back': () => { UI.goalId = null; render.last = null; render(); scrollTo(0, 0); },
@@ -2473,6 +2786,7 @@ const ACT = {
     const e = S.events.find(x => x.id === id); if (!e) return;
     const t = S.tasks.find(x => x.id === e.taskId);
     const finish = () => {
+      if (e.challengeId && !e.chBonus) { const c = S.challenges.find(x => x.id === e.challengeId); if (c && c.checks[e.date]) { if (e.date === today()) { chCheck(c.id); return; } delete c.checks[e.date]; } S.events = S.events.filter(x => x !== e); save(); render(); return; }
       if (e.subId) { const s = t?.subtasks?.find(x => x.id === e.subId); if (s && s.done) { toggleSub(t.id, s.id); return toast('Шаг вернулся'); } S.events = S.events.filter(x => x !== e); }
       else if (e.unit) { if (t && t.count) { incCount(t.id, -1); return toast('Минус один раз'); } S.events = S.events.filter(x => x !== e); }
       else {
@@ -2507,6 +2821,7 @@ const FORM = {
   inbox: fd => { const title = fd.get('title').trim(); if (!title) return taskModal(null, { date: null, category: fd.get('category') });
     S.tasks.push({ id: uid(), title, desc: '', category: fd.get('category'), date: null, due: null, repeat: 'none', difficulty: 'medium', xp: null, goalId: null, status: 'todo', focus: null, createdAt: new Date().toISOString() });
     save(); render(); document.querySelector('[data-form=inbox] input')?.focus(); },
+  chResult: (fd, f) => { const c = S.challenges.find(x => x.id === f.dataset.id); if (!c) return; c.summary = fd.get('summary').trim(); save(); toast('Итог сохранён'); render(); },
   yearReview: (fd, f) => { const y = f.dataset.y; S.yearReviews = S.yearReviews || {};
     S.yearReviews[y] = { proud: fd.get('proud'), lessons: fd.get('lessons'), next: fd.get('next'), updatedAt: new Date().toISOString() }; save(); toast('Мысли о годе сохранены'); },
   jtoday: fd => { upsertJournalToday({ text: fd.get('text') }); toast('Запись сохранена'); },
@@ -2547,7 +2862,7 @@ document.addEventListener('change', e => {
 document.addEventListener('focusout', e => { if (e.target.id === 'jt') upsertJournalToday({ text: e.target.value }); });
 let jTimer; document.addEventListener('input', e => { if (e.target.id !== 'jt') return; const st = document.getElementById('jstat'); if (st) st.textContent = 'Сохраняю…';
   clearTimeout(jTimer); jTimer = setTimeout(() => { upsertJournalToday({ text: e.target.value }); const s2 = document.getElementById('jstat'); if (s2) s2.textContent = 'Сохранено ✓'; }, 600); });
-function nav(h, push = true) { const r = route(h); if (!r) return; UI.goalId = null;
+function nav(h, push = true) { const r = route(h); if (!r) return; UI.goalId = null; UI.chId = null;
   view = r; if (push) { try { if (location.hash !== '#' + r) history.pushState(null, '', '#' + r); } catch {} }
   render(); window.scrollTo(0, 0); }
 document.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented) return;
